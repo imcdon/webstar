@@ -79,6 +79,23 @@ Run `php bin/production-ready-check.php` anytime to see what's still blocked.
 
 `php bin/e2e-smoke.php` places a real sandbox charge with `cnon:card-nonce-ok`.
 
+## Chip-Free Walleye Jigs rename (production)
+
+Flagship item must be named exactly **Chip-Free Walleye Jigs (2 pack)** in Square so site sync, seed image fallbacks, and SEO stay aligned.
+
+**Deploy order (SEO-safe):**
+
+1. Deploy site code (includes `.htaccess` 301 from `product/?slug=walleye-jigs-2-pack` → `product/?slug=chip-free-walleye-jigs-2-pack`).
+2. In **Square Dashboard**, rename the item to `Chip-Free Walleye Jigs (2 pack)` and paste the Chip-Free description from `seed/catalog.php`.
+3. On the server: `php bin/sync-catalog.php` (then color images via `sync-product-images.php` if needed — also runs at end of sync).
+4. Smoke test:
+   - Old URL returns **301** to the new slug (single hop).
+   - Product page title / JSON-LD name show the Chip-Free title.
+   - `https://djstackle.com/sitemap.xml` lists the new product loc (priority 0.95), not the old slug.
+   - Optional: GSC URL Inspection on the old product URL after cutover.
+
+Do **not** run `seed-sandbox.php --replace` on a live managed catalog just to rename — edit the existing Square item.
+
 ## Orders & fulfillment
 
 **Square Dashboard is the system of record** for payments, receipts, packing, shipping labels, and pickup. This site does not run a fulfillment admin — only catalog sync, reviews, cart recovery, and on-site checkout.

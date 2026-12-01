@@ -49,8 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             . ($ip !== '' ? ' · IP ' . Helpers::e($ip) : '')
             . '</small></p>';
 
-        Mailer::make($shopConfig)->send(
-            $shopConfig->ownerEmail !== '' ? $shopConfig->ownerEmail : $email,
+        Mailer::make($shopConfig)->sendOwnerNotification(
             'Dealer order: ' . $form['store_name'],
             $html
         );
@@ -80,7 +79,7 @@ require dirname(__DIR__) . '/includes/header.php';
   <div class="container">
     <div class="eyebrow">Wholesale &amp; restock</div>
     <h1>Dealerships</h1>
-    <p class="muted">Tackle stores and fishermen are choosing DJ's Tackle for chip-free jigs, stinger hooks, crawler harnesses, bottom bouncers, and more.</p>
+    <p class="muted">DJ's Tackle is the home of the Chip-Free Jig. Tackle stores and anglers choose us for Chip-Free Walleye Jigs, stinger hooks, crawler harnesses, bottom bouncers, and more.</p>
     <p class="dealerships-hero-cta">
       <a class="btn btn-primary" href="<?= Helpers::e($phone_href) ?>">Call to place an order</a>
       <a class="btn btn-secondary" href="#dealer-order">Or send a request</a>
@@ -92,7 +91,7 @@ require dirname(__DIR__) . '/includes/header.php';
   <div class="container shop-layout dealerships-layout">
     <div class="prose dealerships-copy">
       <h2>How dealer orders work</h2>
-      <p>DJ's Tackle is family-owned and hand-made in Sterling Heights, Michigan. If your store already carries our jigs, River Ready boxes, hooks, or plastics — or you'd like to start — <strong>call us first</strong>. We'll walk through your list, confirm availability and pricing, and get your restock moving. Prefer to write it out? Use the form below and we will review and confirm your order, then follow up by phone or email.</p>
+      <p>DJ's Tackle is the home of the Chip-Free Jig — family-owned and hand-made in Sterling Heights, Michigan. If your store already carries our Chip-Free Walleye Jigs, River Ready boxes, hooks, or plastics — or you'd like to start — <strong>call us first</strong>. We'll walk through your list, confirm availability and pricing, and get your restock moving. Prefer to write it out? Use the form below and we will review and confirm your order, then follow up by phone or email.</p>
       <ul class="dealerships-steps">
         <li><strong>Call first</strong> — The fastest way to place or restock a dealer order is to call and talk through what you need.</li>
         <li><strong>Or send your list</strong> — Include product names, sizes/weights, colors, and quantities in the order details box.</li>
@@ -116,7 +115,7 @@ require dirname(__DIR__) . '/includes/header.php';
   <div class="container">
     <?php
     $retail_stores_heading = 'Outfitters we supply';
-    $retail_stores_lead = "These bait shops and tackle retailers carry DJ's Tackle — ask for us by name on your next visit.";
+    $retail_stores_lead = "These bait shops, retailers, and the Novi fishing show carry DJ's Tackle — ask for us by name.";
     require dirname(__DIR__) . '/includes/partials/retail-stores-marquee.php';
     ?>
   </div>
