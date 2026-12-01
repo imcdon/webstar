@@ -9,11 +9,16 @@ namespace Webstar\Shop;
  */
 final class Config
 {
+    /**
+     * @param list<string> $ownerEmailCc
+     * @param list<string> $lineNoteRequiredSlugs Product slugs that require a per-line note at add-to-cart.
+     */
     public function __construct(
         public readonly string $siteName,
         public readonly string $siteUrl,
         public readonly string $siteEmail,
         public readonly string $ownerEmail,
+        public readonly array $ownerEmailCc,
         public readonly string $supportPhone,
         public readonly string $sqlitePath,
         public readonly string $squareToken,
@@ -36,7 +41,13 @@ final class Config
         public readonly string $currency,
         public readonly string $timezone,
         public readonly bool $demoMode,
+        public readonly array $lineNoteRequiredSlugs = [],
     ) {
+    }
+
+    public function requiresLineNote(string $productSlug): bool
+    {
+        return in_array($productSlug, $this->lineNoteRequiredSlugs, true);
     }
 
     /**
@@ -55,11 +66,46 @@ final class Config
             $demo = true;
         }
 
+        $ownerEmail = (string) ($cfg['owner_email'] ?? '');
+        $siteEmail = (string) ($cfg['site_email'] ?? '');
+        $primaryOwner = strtolower(trim($ownerEmail !== '' ? $ownerEmail : $siteEmail));
+        $ownerEmailCc = [];
+        $rawCc = $cfg['owner_email_cc'] ?? [];
+        if (is_array($rawCc)) {
+            $seen = [];
+            foreach ($rawCc as $addr) {
+                if (!is_string($addr)) {
+                    continue;
+                }
+                $normalized = strtolower(trim($addr));
+                if ($normalized === '' || $normalized === $primaryOwner || isset($seen[$normalized])) {
+                    continue;
+                }
+                $seen[$normalized] = true;
+                $ownerEmailCc[] = $normalized;
+            }
+        }
+
+        $lineNoteSlugs = [];
+        $rawSlugs = $cfg['line_note_required_slugs'] ?? [];
+        if (is_array($rawSlugs)) {
+            foreach ($rawSlugs as $slug) {
+                if (!is_string($slug)) {
+                    continue;
+                }
+                $slug = trim($slug);
+                if ($slug !== '') {
+                    $lineNoteSlugs[] = $slug;
+                }
+            }
+        }
+
         return new self(
             siteName: (string) ($cfg['site_name'] ?? 'Shop'),
             siteUrl: rtrim((string) ($cfg['site_url'] ?? ''), '/'),
-            siteEmail: (string) ($cfg['site_email'] ?? ''),
-            ownerEmail: (string) ($cfg['owner_email'] ?? ''),
+            siteEmail: $siteEmail,
+            ownerEmail: $ownerEmail,
+            ownerEmailCc: $ownerEmailCc,
             supportPhone: (string) ($cfg['support_phone'] ?? ''),
             sqlitePath: (string) ($cfg['sqlite_path'] ?? ''),
             squareToken: $token,
@@ -82,6 +128,7 @@ final class Config
             currency: (string) ($cfg['currency'] ?? 'USD'),
             timezone: (string) ($cfg['timezone'] ?? 'America/Detroit'),
             demoMode: $demo,
+            lineNoteRequiredSlugs: array_values(array_unique($lineNoteSlugs)),
         );
     }
 

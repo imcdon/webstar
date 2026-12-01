@@ -23,8 +23,14 @@ $root = dirname(__DIR__);
 return [
     'site_name' => "DJ's Tackle",
     'site_url' => 'http://localhost/webstar-business-solutions/clients/djstackle',
-    'site_email' => 'djstackle20@gmail.com',
-    'owner_email' => 'djstackle20@gmail.com',
+    'site_email' => 'djstackle20@gmail.com', // public NAP / customer-facing
+    'owner_email' => 'djstackle20@gmail.com', // primary To for owner alerts
+    // Extra inboxes CC'd on contact, dealer, and new-order owner notifications
+    'owner_email_cc' => [
+        'dawn.campbell@team-rehab.com',
+        'jcampbell2806@gmail.com',
+        'ian@webstarbusinessservices.com',
+    ],
     'support_phone' => '(810) 627-9974',
 
     'sqlite_path' => $root . '/data/shop.sqlite',
@@ -44,7 +50,7 @@ return [
 
     // Shipping (cents)
     'shipping_flat_cents' => 599,
-    'shipping_free_over_cents' => 7500,
+    'shipping_free_over_cents' => 0, // 0 = no free-shipping threshold
     'pickup_enabled' => true,
     'pickup_label' => 'Local pickup — Sterling Heights, MI',
 
@@ -69,4 +75,7 @@ return [
 
     // Forced demo even with a token (optional)
     'demo_mode' => false,
+
+    // Product slugs that require a freeform line note (e.g. River Ready color selections)
+    'line_note_required_slugs' => ['river-ready-box'],
 ];
