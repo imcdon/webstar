@@ -8,6 +8,9 @@ deployment:
     - /bin/mkdir -p $DEPLOYPATH/clients/djstackle
     - /bin/mkdir -p $DEPLOYPATH/clients/djstackle/data
     - /bin/mkdir -p $DEPLOYPATH/clients/djstackle/.well-known
+    - /bin/mkdir -p $DEPLOYPATH/clients/rip-dip-fishing
+    - /bin/mkdir -p $DEPLOYPATH/clients/rip-dip-fishing/data
+    - /bin/mkdir -p $DEPLOYPATH/clients/rip-dip-fishing/.well-known
     - /bin/mkdir -p $DEPLOYPATH/clients/gypsie-locs-hair-studio
     - /bin/mkdir -p $DEPLOYPATH/clients/shared/shop
     - /bin/mkdir -p $DEPLOYPATH/lead-gen/data

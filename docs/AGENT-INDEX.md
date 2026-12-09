@@ -31,7 +31,7 @@ Use after [AGENTS.md](../AGENTS.md) startup: CORE + ARCHITECTURE, then pick a ro
 | Portal, mail, deploy | PLAYBOOK-main-site | `DEPLOY.md`, `portal/README.md`, `mail-config.example.php` | client-ops agreements |
 | New/edit Resource guide | PLAYBOOK-content | `CONTENT-SEO.md`, `articles-data.php`, `library/articles/{slug}.php` | All `library/articles/` |
 | SEO landing rewrite | PLAYBOOK-content | `SEO.md` row, one slug in `seo-pages-data.php` or `seo-pages-batch.php`, phase0 CSV row | Entire batch file |
-| DJ's Tackle / shop | PLAYBOOK-clients | `clients/djstackle/DEPLOY.md`, `shared/shop/README.md`, `shop-config.example.php` | `vendor/` trees |
+| DJ's Tackle (independent) / shared shop | First: [clients/djstackle/AGENTS.md](../clients/djstackle/AGENTS.md); then PLAYBOOK-clients for shop upstream | Production: https://github.com/imcdon/djstackle ; monorepo `clients/djstackle/` = dev mirror; module upstream: `clients/shared/shop/README.md`; Examples: `library/examples-data.php` when added | Path A portal; monorepo-only production edits |
 | Superior Ice / Path A clients | PLAYBOOK-clients | `clients/{slug}/DEPLOY.md`, `PATH-A.md`, `SECURITY-CHECKLIST.md` | Unrelated clients |
 | MDHL (independent) | PLAYBOOK-clients | `clients/README.md` (independent section), `library/examples-data.php`; edit https://github.com/imcdon/metro-detroit-holiday-lighting | Webstar `clients/metro-detroit-holiday-lighting/` |
 | Pricing or tier copy truth | PLAYBOOK-main-site | `packages-data.php`, `plans-data.php` | Marketing research docs |

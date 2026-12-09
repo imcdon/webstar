@@ -61,14 +61,16 @@ Canonical list — metadata in `library/articles-data.php`, body in `library/art
 | Slug | Notes |
 |------|--------|
 | `superior-ice-adventures` | Staging subdomain |
-| `djstackle` | Square shop via `clients/shared/shop/`; `shop-config.php` gitignored |
 | `gypsie-locs-hair-studio` | Design draft; GlossGenius booking; live domain TBD |
+| `rip-dip-fishing` | Square shop (3 SKUs); Portal user `ripdip`; live `ripdipfishing.com` on Webstar cPanel |
 
 Staging under `/clients/` — **disallowed in robots.txt** (not for public SEO). See [clients/README.md](../../clients/README.md).
 
 **Local base:** `http://localhost/webstar-business-solutions/clients/{slug}/`
 
-**Independent (not in monorepo):** Metro Detroit Holiday Lighting — live https://metrodetroitholidaylighting.com ; repo https://github.com/imcdon/metro-detroit-holiday-lighting ; listed on Examples only.
+**Independent (own repos — not Client Portal):**
+- Metro Detroit Holiday Lighting — live https://metrodetroitholidaylighting.com ; repo https://github.com/imcdon/metro-detroit-holiday-lighting ; listed on Examples.
+- DJ's Tackle — live https://djstackle.com ; repo https://github.com/imcdon/djstackle ; agents: [clients/djstackle/AGENTS.md](../../clients/djstackle/AGENTS.md); add to Examples when ready. Monorepo `clients/djstackle/` = dev mirror; `shared/shop/` = upstream module.
 
 ## Never commit
 

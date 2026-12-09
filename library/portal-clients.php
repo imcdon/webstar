@@ -41,20 +41,6 @@ return [
             ],
         ],
     ],
-    'djstackle' => [
-        'display_name' => "DJ's Tackle",
-        'role' => 'client',
-        'password_hash' => '$2y$10$cUoIztGQgNta0lRVS8wwtOO.3OlhGfYt5UP4a7Z7MXGxkn/vYnhxy',
-        'projects' => [
-            [
-                'slug' => 'djstackle',
-                'title' => "DJ's Tackle website",
-                'status' => 'In progress',
-                'local_path' => 'clients/djstackle/',
-                'staging_url' => 'https://webstarbusinessservices.com/clients/djstackle/',
-            ],
-        ],
-    ],
     'gypsie' => [
         'display_name' => 'Gypsie Locs Hair Studio',
         'role' => 'client',
@@ -66,6 +52,20 @@ return [
                 'status' => 'Design draft',
                 'local_path' => 'clients/gypsie-locs-hair-studio/',
                 'staging_url' => 'https://webstarbusinessservices.com/clients/gypsie-locs-hair-studio/',
+            ],
+        ],
+    ],
+    'ripdip' => [
+        'display_name' => 'Rip Dip Fishing',
+        'role' => 'client',
+        'password_hash' => '$2y$10$y5PVZaXOZLNBKM3dfgXJ2ugQdY4bruwOrqT26wKRKSOWjW.kmScRG',
+        'projects' => [
+            [
+                'slug' => 'rip-dip-fishing',
+                'title' => 'Rip Dip Fishing website',
+                'status' => 'In progress',
+                'local_path' => 'clients/rip-dip-fishing/',
+                'staging_url' => 'https://webstarbusinessservices.com/clients/rip-dip-fishing/',
             ],
         ],
     ],

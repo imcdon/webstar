@@ -13,8 +13,9 @@ Some launched clients live in their own GitHub repo and cPanel deploy (not Path 
 | Client | Live | Repo |
 |--------|------|------|
 | Metro Detroit Holiday Lighting | https://metrodetroitholidaylighting.com | https://github.com/imcdon/metro-detroit-holiday-lighting |
+| DJ's Tackle | https://djstackle.com | https://github.com/imcdon/djstackle |
 
-A local copy under `clients/metro-detroit-holiday-lighting/` may exist for reference; it is gitignored. Do not deploy it from the Webstar monorepo.
+A local copy under `clients/metro-detroit-holiday-lighting/` may exist for reference; it is gitignored. Do not deploy it from the Webstar monorepo. DJ's Tackle: agents start at [`djstackle/AGENTS.md`](djstackle/AGENTS.md); `clients/djstackle/` is a **dev mirror**, `shared/shop/` is the **upstream** Square module — live deploy is https://github.com/imcdon/djstackle only. Not in Client Portal; add to Examples when ready.
 
 ## Superior Ice Adventures — Path A
 
@@ -41,12 +42,14 @@ See [DEPLOY.md](../DEPLOY.md) and [portal/README.md](../portal/README.md).
 - **Live:** TBD (owned domain; booking remains GlossGenius until migrated)
 - **Auth:** Staging HTTP Basic via Client Portal username `gypsie` (password in password manager — hash only in `library/portal-clients.php`). See [`gypsie-locs-hair-studio/DEPLOY.md`](gypsie-locs-hair-studio/DEPLOY.md).
 
-## DJ's Tackle — Path A (Square shop)
+## DJ's Tackle — independent (Square shop)
 
-Reusable shop module: [`shared/shop/`](shared/shop/). Client site: [`djstackle/`](djstackle/). See [`djstackle/DEPLOY.md`](djstackle/DEPLOY.md).
+Agent entry: [`djstackle/AGENTS.md`](djstackle/AGENTS.md). Live site + deploy: https://github.com/imcdon/djstackle (not Client Portal / not Path A portal workflow). Shared module **upstream** remains [`shared/shop/`](shared/shop/); monorepo [`djstackle/`](djstackle/) is a syncable dev mirror.
 
-- **Local:** `http://localhost/webstar-business-solutions/clients/djstackle/`
-- **Staging:** `https://webstarbusinessservices.com/clients/djstackle/`
-- **Live:** `https://djstackle.com`
-- **Auth:** Staging HTTP Basic via Client Portal; gate off on `djstackle.com`
-- **Bootstrap:** copy `djstackle/includes/shop-config.example.php` → `shop-config.php`, then `php bin/seed-local.php` (or Square sandbox seed + sync)
+## Rip Dip Fishing — Path A + Square shop
+
+- **Local:** `http://localhost/webstar-business-solutions/clients/rip-dip-fishing/`
+- **Staging:** `https://webstarbusinessservices.com/clients/rip-dip-fishing/`
+- **Live:** `https://ripdipfishing.com` (Webstar cPanel docroot)
+- **Auth:** Staging HTTP Basic via Client Portal username `ripdip` (password in password manager — hash only in `library/portal-clients.php`). See [`rip-dip-fishing/DEPLOY.md`](rip-dip-fishing/DEPLOY.md).
+- Shared shop upstream: [`shared/shop/`](shared/shop/). Jake intake: [`rip-dip-fishing/docs/JAKE-INTAKE.md`](rip-dip-fishing/docs/JAKE-INTAKE.md).

@@ -1,6 +1,6 @@
 # Playbook — Path A clients
 
-Use for `clients/superior-ice-adventures/`, `clients/djstackle/`, `clients/gypsie-locs-hair-studio/`, and `clients/shared/shop/`. Independent clients (e.g. MDHL) are documented in [clients/README.md](../../clients/README.md) — edit their own repos, not this monorepo.
+Use for `clients/superior-ice-adventures/`, `clients/gypsie-locs-hair-studio/`, `clients/rip-dip-fishing/`, and `clients/shared/shop/`. Independent live clients (MDHL, DJ's Tackle) are documented in [clients/README.md](../../clients/README.md) — edit their own repos for production. DJ's Tackle uses its own [clients/djstackle/AGENTS.md](../../clients/djstackle/AGENTS.md) (not Path A portal workflow); monorepo `clients/djstackle/` is a dev mirror / shared-shop consumer. Rip Dip Fishing is Path A + Portal + shared shop — see [clients/rip-dip-fishing/AGENTS.md](../../clients/rip-dip-fishing/AGENTS.md).
 
 ## Pre-edit
 
@@ -16,8 +16,10 @@ Use for `clients/superior-ice-adventures/`, `clients/djstackle/`, `clients/gypsi
 
 ## DJ's Tackle + Square shop
 
+Independent product — start with [clients/djstackle/AGENTS.md](../../clients/djstackle/AGENTS.md) (CORE → ARCHITECTURE → PLAYBOOK). Production commits: https://github.com/imcdon/djstackle.
+
 1. [clients/djstackle/DEPLOY.md](../../clients/djstackle/DEPLOY.md)
-2. [clients/shared/shop/README.md](../../clients/shared/shop/README.md)
+2. [clients/shared/shop/README.md](../../clients/shared/shop/README.md) (upstream module)
 3. `shop-config.example.php` → local `shop-config.php` (gitignored)
 4. Seed: `php bin/seed-local.php` from client dir when docs say so
 5. Reference: [docs/SQUARE-PHP-REFERENCE.md](../SQUARE-PHP-REFERENCE.md) — not full vendor tree
