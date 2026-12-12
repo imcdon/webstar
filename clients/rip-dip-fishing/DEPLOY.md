@@ -28,7 +28,7 @@ Jake intake checklist: [docs/JAKE-INTAKE.md](docs/JAKE-INTAKE.md)
 Home · Jigging Minnow · Diamond Tail Worm · FFS bait · About · Dealerships · Pro staff · FAQ · Contact · Admin orders  
 **No `/shop/` index** (301 to home). Cart + checkout remain.
 
-Product media: six slots (featured, cutout, angle, video, rigging, catch) with black placeholders until assets are in `assets/img/products/{slug}/`.
+Product media: six slots (featured, cutout, angle, video, rigging, catch) with black placeholders until assets are in `assets/img/products/{slug}/`. Convert camera originals (JPEG/PNG/TIFF/HEIC) with the local pipeline in [`_raw/README.md`](_raw/README.md) (`npm run media:images`).
 
 ## Deploy via Webstar monorepo
 

@@ -32,7 +32,11 @@ $media = ripdip_product_media((string) ($product['slug'] ?? $slug));
 $seo = Seo::make($shopConfig);
 
 $page_title = $product['name'] . ' | Rip Dip Fishing';
-$page_description = $product['name'];
+$descPlain = trim(strip_tags((string) ($product['description'] ?? '')));
+$page_description = $descPlain !== ''
+    ? mb_substr($descPlain, 0, 155) . (mb_strlen($descPlain) > 155 ? '…' : '')
+    : (string) $product['name'];
+
 $canonical_path = '/product/?slug=' . rawurlencode($product['slug']);
 $body_class = 'product-page';
 $body_attrs = 'data-product-id="' . Helpers::e($product['id']) . '"';
@@ -71,6 +75,7 @@ foreach ($variations as $v) {
     </a>
 
     <div class="product-hero">
+      <h1 class="product-title h1-plain"><?= Helpers::e($product['name']) ?></h1>
       <div class="product-gallery" data-product-gallery>
         <div class="gallery-stage" data-gallery-stage>
           <?php
@@ -111,8 +116,6 @@ foreach ($variations as $v) {
       </div>
 
       <div class="product-info">
-        <h1 class="product-title h1-plain"><?= Helpers::e($product['name']) ?></h1>
-
         <div class="product-meta">
           <div class="product-price-stack">
             <p class="product-price" data-product-price>
@@ -172,6 +175,18 @@ foreach ($variations as $v) {
           </div>
           <button class="btn btn-primary" type="button" data-add-to-cart data-variation-id="<?= Helpers::e($selected['id'] ?? '') ?>"<?= (!$selected || ($badge['state'] ?? '') === 'sold_out') ? ' disabled' : '' ?>>Add to cart</button>
         </div>
+
+        <?php
+        $productDescription = trim((string) ($product['description'] ?? ''));
+        if ($productDescription === '' && !empty($product['description_html'])) {
+            $productDescription = trim(strip_tags((string) $product['description_html']));
+        }
+        ?>
+        <?php if ($productDescription !== ''): ?>
+          <div class="product-description prose">
+            <p><?= Helpers::e($productDescription) ?></p>
+          </div>
+        <?php endif; ?>
       </div>
     </div>
   </div>

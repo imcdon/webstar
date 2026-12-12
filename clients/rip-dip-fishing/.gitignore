@@ -13,7 +13,8 @@ seed/image-urls.txt
 
 # Local / debug
 node_modules/
-_raw/
+/_raw/*
+!/_raw/README.md
 debug-*.log
 *.log
 

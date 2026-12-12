@@ -12,35 +12,22 @@ $canonical_path = '/';
 $body_class = 'home-page';
 require __DIR__ . '/includes/header.php';
 
-$hero_desktop = 'hero-customer.jpg';
-$hero_mobile = 'hero-customer-mobile.jpg';
+$hero_desktop = 'home-collage.webp';
 $hero_desktop_file = __DIR__ . '/assets/img/' . $hero_desktop;
-$hero_mobile_file = __DIR__ . '/assets/img/' . $hero_mobile;
 $hero_ready = is_file($hero_desktop_file);
 $hero_desktop_v = $hero_ready ? (string) filemtime($hero_desktop_file) : '1';
-$hero_mobile_v = is_file($hero_mobile_file) ? (string) filemtime($hero_mobile_file) : $hero_desktop_v;
 ?>
-<section class="home-hero" aria-label="Customer with catch">
+<section class="home-hero" aria-label="Angler photo collage">
   <?php if ($hero_ready): ?>
-    <picture>
-      <?php if (is_file($hero_mobile_file)): ?>
-        <source
-          media="(max-width: 699px)"
-          srcset="<?= Helpers::e(url('assets/img/' . $hero_mobile) . '?v=' . $hero_mobile_v) ?>"
-          width="1152"
-          height="2048"
-        >
-      <?php endif; ?>
-      <img
-        class="home-hero-img"
-        src="<?= Helpers::e(url('assets/img/' . $hero_desktop) . '?v=' . $hero_desktop_v) ?>"
-        alt=""
-        width="1536"
-        height="864"
-        decoding="async"
-        fetchpriority="high"
-      >
-    </picture>
+    <img
+      class="home-hero-img"
+      src="<?= Helpers::e(url('assets/img/' . $hero_desktop) . '?v=' . $hero_desktop_v) ?>"
+      alt=""
+      width="3000"
+      height="1688"
+      decoding="async"
+      fetchpriority="high"
+    >
   <?php else: ?>
     <div class="home-hero-img home-hero-img--placeholder" role="presentation"></div>
   <?php endif; ?>
@@ -86,8 +73,9 @@ $about_video_v = $about_video_ready ? (string) filemtime($about_video_file) : '1
     </div>
     <div class="home-about-copy">
       <h2 id="home-about-heading" class="home-about-title">About</h2>
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      <p>Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris. Integer in mauris eu nibh euismod gravida. Duis ac tellus et risus vulputate vehicula. Donec lobortis risus a elit. Etiam tempor. Ut ullamcorper, ligula eu tempor congue, eros est euismod turpis, id tincidunt sapien risus a quam. Maecenas fermentum consequat mi. Donec fermentum. Pellentesque malesuada nulla a mi. Duis sapien sem, aliquet nec, feugiat eget, fermentum sit amet, sagittis.</p>
+      <p>Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Proin vel ante a orci tempus eleifend ut et magna. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla.</p>
     </div>
   </div>
 </section>

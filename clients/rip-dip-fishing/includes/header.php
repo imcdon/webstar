@@ -88,12 +88,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="site-header" data-site-header>
     <div class="header-shell">
         <?php
-        $nav_banner_path = dirname(__DIR__) . '/assets/img/ripdipbanner.png';
+        $nav_banner_path = dirname(__DIR__) . '/assets/img/new-rip-dip-banner.png';
         $nav_banner_v = is_file($nav_banner_path) ? (string) filemtime($nav_banner_path) : '1';
         ?>
         <img
             class="nav-banner"
-            src="<?= Helpers::e(url('assets/img/ripdipbanner.png') . '?v=' . $nav_banner_v) ?>"
+            src="<?= Helpers::e(url('assets/img/new-rip-dip-banner.png') . '?v=' . $nav_banner_v) ?>"
             alt=""
             width="1366"
             height="432"
@@ -106,7 +106,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="header-actions">
                 <a class="cart-link" href="<?= Helpers::e(url('cart/')) ?>" aria-label="Cart<?= $cart_count > 0 ? ', ' . (int) $cart_count . ' items' : '' ?>">
                     <span class="cart-link-halo" aria-hidden="true"></span>
-                    <svg class="cart-icon" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" focusable="false">
+                    <svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                         <path fill="currentColor" d="M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM7.2 14h9.9c.75 0 1.41-.41 1.75-1.03l3.3-5.98A1 1 0 0 0 21.3 5H5.21L4.27 2.55A1 1 0 0 0 3.35 2H1v2h1.7l3.6 7.59-1.35 2.44A2 2 0 0 0 6.8 16H20v-2H7.2l1.1-2z"/>
                     </svg>
                     <span class="cart-badge" data-cart-count><?= (int) $cart_count ?></span>
@@ -126,9 +126,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
     </div>
 
+    <div class="nav-backdrop" data-nav-backdrop hidden></div>
     <div id="site-nav" class="nav-panel" data-nav hidden>
         <div class="nav-panel-inner">
-            <nav class="site-nav site-nav--panel" aria-label="Mobile">
+            <div class="nav-panel-top">
+                <p class="nav-panel-label">Menu</p>
+                <button type="button" class="nav-panel-close" data-nav-close aria-label="Close menu">&times;</button>
+            </div>
+            <nav class="site-nav site-nav--panel" aria-label="Site">
                 <?php foreach ($nav_items as $item): ?>
                     <a href="<?= Helpers::e(url(ltrim($item['href'], '/'))) ?>"<?= $item['current'] ? ' aria-current="page"' : '' ?>><?= Helpers::e($item['label']) ?></a>
                 <?php endforeach; ?>
