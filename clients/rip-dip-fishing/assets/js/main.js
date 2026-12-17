@@ -70,6 +70,118 @@
     }
   });
 
+  // Smart back link: return to previous Rip Dip page when available, else follow Home href.
+  const backLink = document.querySelector('[data-back-link]');
+  if (backLink) {
+    backLink.addEventListener('click', function (e) {
+      if (!document.referrer || window.history.length <= 1) return;
+      try {
+        const ref = new URL(document.referrer);
+        const cur = new URL(window.location.href);
+        const baseAttr = backLink.getAttribute('data-site-base') || '/';
+        const baseUrl = new URL(baseAttr, window.location.origin);
+        const basePath = baseUrl.pathname.endsWith('/') ? baseUrl.pathname : baseUrl.pathname + '/';
+        const refPath = ref.pathname.endsWith('/') ? ref.pathname : ref.pathname + '/';
+        const sameOrigin = ref.origin === cur.origin;
+        const withinRipDip = refPath === basePath || ref.pathname.startsWith(basePath);
+        const differentPage = (ref.pathname + ref.search) !== (cur.pathname + cur.search);
+        if (sameOrigin && withinRipDip && differentPage) {
+          e.preventDefault();
+          window.history.back();
+        }
+      } catch (_) {}
+    });
+  }
+
+  // Product color charts: keep one chart open at a time and reflect active color on its chart summary.
+  const colorChartsRoot = document.querySelector('[data-color-charts]');
+  if (colorChartsRoot) {
+    const charts = Array.from(colorChartsRoot.querySelectorAll('details[data-color-chart]'));
+
+    function syncChartSummaries(selectedValue) {
+      charts.forEach(function (chart) {
+        const hit = selectedValue
+          ? Array.from(chart.querySelectorAll('[data-option-name]')).find(function (b) {
+              return b.getAttribute('data-option-value') === selectedValue;
+            })
+          : null;
+        chart.classList.toggle('has-selected', !!hit);
+        const activeEl = chart.querySelector('[data-chart-active]');
+        if (activeEl) activeEl.textContent = hit ? selectedValue : '';
+      });
+    }
+
+    charts.forEach(function (chart) {
+      chart.addEventListener('toggle', function () {
+        if (!chart.open) return;
+        charts.forEach(function (other) {
+          if (other !== chart && other.open) other.open = false;
+        });
+      });
+    });
+
+    colorChartsRoot.addEventListener('click', function (e) {
+      const btn = e.target.closest('[data-option-name]');
+      if (!btn || !colorChartsRoot.contains(btn)) return;
+      const val = btn.getAttribute('data-option-value') || '';
+      syncChartSummaries(val);
+    });
+  }
+
+  // Product share button: Web Share API with clipboard fallback.
+  const shareBtn = document.querySelector('[data-share-product]');
+  if (shareBtn) {
+    let shareTimer = null;
+    const labelEl = shareBtn.querySelector('[data-share-label]');
+    const defaultLabel = labelEl ? labelEl.textContent : 'Share';
+
+    function flashLabel(msg) {
+      if (!labelEl) return;
+      labelEl.textContent = msg;
+      if (shareTimer) window.clearTimeout(shareTimer);
+      shareTimer = window.setTimeout(function () {
+        labelEl.textContent = defaultLabel;
+      }, 2200);
+    }
+
+    shareBtn.addEventListener('click', async function () {
+      const shareUrl = window.location.href || shareBtn.getAttribute('data-share-url') || '';
+      const shareTitle = shareBtn.getAttribute('data-share-title') || document.title;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: shareTitle, url: shareUrl });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(shareUrl);
+          flashLabel('Link copied');
+          return;
+        }
+      } catch (_) {}
+
+      try {
+        const tmp = document.createElement('textarea');
+        tmp.value = shareUrl;
+        tmp.setAttribute('readonly', '');
+        tmp.style.position = 'fixed';
+        tmp.style.opacity = '0';
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+        flashLabel('Link copied');
+      } catch (_) {
+        flashLabel('Copy URL');
+      }
+    });
+  }
+
   const gallery = document.querySelector('[data-product-gallery]');
   if (gallery) {
     const stage = gallery.querySelector('[data-gallery-stage]');

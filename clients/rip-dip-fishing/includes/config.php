@@ -105,6 +105,7 @@ $shopAccount = $shopAccounts->current();
 $cart_count = $shopCart->count();
 
 require_once __DIR__ . '/product-media.php';
+require_once __DIR__ . '/product-content.php';
 
 if (!function_exists('product_image_url')) {
     /**
