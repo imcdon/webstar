@@ -82,8 +82,8 @@ include __DIR__ . '/library/layout-start.php';
 
 <section class="home-section home-section--night" id="services-preview">
     <div class="home-section__inner">
-        <h2 class="home-section__heading"><!-- COPY: services section title -->[Services section title]</h2>
-        <p class="home-section__textbox"><!-- COPY: services section intro -->[Services section intro]</p>
+        <h2 class="home-section__heading">Services</h2>
+        <p class="home-section__textbox">Whether you're an established company looking to bolster your online presence or just starting out, see which services are right for you.</p>
         <div class="package-grid">
             <?php foreach (webstar_services() as $svc) :
                 $featured = ($svc['badge'] ?? '') !== '';

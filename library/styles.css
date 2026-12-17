@@ -985,6 +985,16 @@ main:has(.home-hero--immersive) {
     color: var(--ink-on-dark);
 }
 
+#services-preview,
+#services {
+    padding-top: clamp(1rem, 0.75rem + 0.75vw, 1.75rem);
+}
+
+#services-preview .home-section__heading,
+#services .home-section__heading {
+    line-height: 1.1;
+}
+
 #services-preview .home-section__heading {
     text-align: center;
 }
