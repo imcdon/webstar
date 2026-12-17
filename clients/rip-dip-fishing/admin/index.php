@@ -36,8 +36,7 @@ if ($authed && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $shopCatalog->syncFromSquare();
         $syncMsg = 'Catalog synced from Square.';
     } elseif ($action === 'seed_local') {
-        $json = dirname(__DIR__) . '/seed/products.json';
-        $data = json_decode((string) file_get_contents($json), true) ?: [];
+        $data = \Webstar\Shop\SeedCatalog::load(dirname(__DIR__));
         $n = $shopCatalog->seedFromArray($data);
         $syncMsg = "Seeded {$n} local products.";
     }
@@ -104,7 +103,7 @@ $orderCount = (int) \Webstar\Shop\Db::pdo()->query('SELECT COUNT(*) FROM orders'
   <div class="card">
     <h2>Catalog</h2>
     <form method="post" style="display:flex;gap:.5rem;flex-wrap:wrap">
-      <button class="btn btn-secondary" name="action" value="seed_local" type="submit">Seed from products.json</button>
+      <button class="btn btn-secondary" name="action" value="seed_local" type="submit">Seed from catalog.php</button>
       <?php if (!$shopConfig->demoMode): ?>
         <button class="btn btn-primary" name="action" value="sync" type="submit">Sync from Square</button>
       <?php else: ?>

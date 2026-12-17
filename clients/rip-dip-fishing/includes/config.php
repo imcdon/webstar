@@ -98,6 +98,17 @@ if (!class_exists('Helpers', false)) {
 }
 
 $shopCatalog = \Webstar\Shop\Catalog::make($shopConfig);
+if ($shopConfig->demoMode) {
+    try {
+        $prodCount = (int) \Webstar\Shop\Db::pdo()->query('SELECT COUNT(*) FROM products')->fetchColumn();
+        if ($prodCount === 0) {
+            $seedListings = \Webstar\Shop\SeedCatalog::load(dirname(__DIR__));
+            $shopCatalog->seedFromArray($seedListings);
+        }
+    } catch (\Throwable $e) {
+        // Leave catalog empty if storage is unavailable; product page will 404 cleanly.
+    }
+}
 $shopCart = \Webstar\Shop\Cart::make($shopConfig);
 $shopAccounts = \Webstar\Shop\Accounts::make($shopConfig);
 $shopWishlist = \Webstar\Shop\Wishlist::make($shopConfig);
