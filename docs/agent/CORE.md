@@ -18,20 +18,26 @@ Webstar Business Services · Metro Detroit & surrounding Michigan communities ·
 - Never list a personal cell on public listings.
 - Source: [SEO.md](../../SEO.md). Site phone: `library/site-config.php` (`phone_display` / `phone_tel`).
 
-## Website packages (one-time — source: `library/packages-data.php`)
+## Services (source: `library/services-data.php`)
 
-| Slug | Price | Pages | Booking | Integrations |
-|------|-------|-------|---------|--------------|
-| `simple-website` | $350–$500 | 3 | Call/book buttons only | — |
-| `business-website` | $900–$1,800 | 5–10 | One booking/integration included | 1 third-party |
-| `business-growth-website` | $2,500+ (quoted) | Unlimited (scoped) | Custom flows | Unlimited as quoted |
+| Slug | Public pricing |
+|------|----------------|
+| `base-website` | $500 + $50/additional page; deployment included without Webstar hosting |
+| `integrations` | $250–$500 |
+| `local-seo` | Scoped local presence (not broad/national SEO) |
+| `content` | Photography, graphic design, copywriting — $250+ |
+| `webstar-hosting` | See hosting tiers — hub on `plans.php` |
 
-Every tier includes Google Business Profile, Analytics 4, and Search Console setup.
+Base website build still includes Google Business Profile, Analytics 4, and Search Console setup unless scope says otherwise.
 
-## Monthly offers (`library/plans-data.php`)
+## Webstar Hosting (`library/plans-data.php`)
 
-- **Website as a Service:** $150/mo — export ownership after month 6; see cost guide.
-- **Care Plan:** $50/mo — hosting, backups, edit allowance after outright buy.
+- **Base:** $50/mo — former Care-style deliverables (hosting, backups, edits, reporting).
+- **Extended:** $100/mo — more monthly work time + live monitoring.
+
+**Retired on the public site:** three-tier packages (`packages-data.php` legacy) and Website as a Service ($150/mo). Old `/packages/` URLs redirect to `/services/`.
+
+Legacy reference only: `library/packages-data.php` (SEO landings may still mention old tiers until articles are updated).
 
 ## Live Resources guides (10)
 

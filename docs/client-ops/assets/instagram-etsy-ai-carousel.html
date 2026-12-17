@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instagram carousel — Etsy &amp; AI (Webstar)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Patrick+Hand&amp;display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: "Galano Classic Alt";
+      src: url("../../../assets/fonts/galano/GalanoClassicAltRegular.otf") format("opentype");
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Galano Classic Alt";
+      src: url("../../../assets/fonts/galano/GalanoClassicAltSemiBold.otf") format("opentype");
+      font-weight: 600;
+      font-style: normal;
+    }
+
+    :root {
+      --ink: #2a3d36;
+      --ink-soft: #4b5c58;
+      --cream: #f2ebe0;
+      --panel: rgba(255, 252, 247, 0.94);
+      --panel-strong: rgba(255, 252, 247, 0.97);
+      --gold: #c9a227;
+      --teal-wash: #5a8a84;
+      --display: "Caveat", "Patrick Hand", cursive;
+      --label: "Patrick Hand", cursive;
+      --body: "Galano Classic Alt", Georgia, "Times New Roman", serif;
+      --photo: "../../../assets/images/instagram-etsy-ai";
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 24px;
+      font-family: var(--body);
+      background: #1a2422;
+      color: var(--cream);
+    }
+
+    .no-export {
+      max-width: 42rem;
+      margin: 0 auto 2rem;
+      padding: 1rem 1.25rem;
+      background: #f4efe6;
+      color: var(--ink-soft);
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.5;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+    .no-export h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+      color: var(--ink);
+    }
+    .no-export code { font-size: 12px; }
+
+    .artboards {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .slide {
+      width: 1080px;
+      height: 1080px;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      background-color: #0a181c;
+      background-size: cover;
+      background-repeat: no-repeat;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .slide::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 160px;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(180deg, transparent 0%, rgba(4, 25, 26, 0.72) 100%);
+    }
+
+    /* Slide photo + veil */
+    .slide-1 {
+      background-image: url("../../../assets/images/instagram-etsy-ai/autumn-treeline.webp");
+      background-position: center 18%;
+    }
+    .slide-1::before {
+      background: linear-gradient(
+        180deg,
+        rgba(4, 25, 26, 0.08) 0%,
+        rgba(4, 25, 26, 0.05) 40%,
+        rgba(4, 25, 26, 0.45) 100%
+      );
+    }
+
+    .slide-2 {
+      background-image: url("../../../assets/images/instagram-etsy-ai/campfire.webp");
+      background-position: 70% 45%;
+    }
+    .slide-2::before {
+      background: linear-gradient(
+        105deg,
+        rgba(4, 12, 14, 0.78) 0%,
+        rgba(4, 12, 14, 0.45) 42%,
+        rgba(4, 12, 14, 0.15) 70%,
+        transparent 100%
+      );
+    }
+
+    .slide-3 {
+      background-image: url("../../../assets/images/instagram-etsy-ai/leaf-on-water.webp");
+      background-position: 65% 55%;
+    }
+    .slide-3::before {
+      background: linear-gradient(
+        135deg,
+        rgba(4, 20, 18, 0.72) 0%,
+        rgba(4, 20, 18, 0.35) 45%,
+        rgba(4, 20, 18, 0.1) 100%
+      );
+    }
+
+    .slide-4 {
+      background-image: url("../../../assets/images/instagram-etsy-ai/apples.webp");
+      background-position: center center;
+    }
+    .slide-4::before {
+      background: linear-gradient(
+        180deg,
+        rgba(20, 8, 8, 0.55) 0%,
+        rgba(20, 8, 8, 0.35) 50%,
+        rgba(20, 8, 8, 0.5) 100%
+      );
+    }
+
+    .slide-5 {
+      background-image: url("../../../assets/images/instagram-etsy-ai/dragonfly.webp");
+      background-position: 30% 40%;
+    }
+    .slide-5::before {
+      background: linear-gradient(
+        240deg,
+        rgba(4, 25, 26, 0.15) 0%,
+        rgba(4, 25, 26, 0.4) 55%,
+        rgba(4, 25, 26, 0.55) 100%
+      );
+    }
+
+    .text-stack {
+      position: absolute;
+      z-index: 2;
+      left: 59px;
+      right: 59px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .text-panel {
+      background: var(--panel);
+      border: 2.5px solid rgba(42, 61, 54, 0.55);
+      border-radius: 6px 18px 14px 22px;
+      padding: 28px 32px 30px;
+      box-shadow:
+        3px 4px 0 rgba(4, 25, 26, 0.18),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+      color: var(--ink);
+    }
+
+    .slide-4 .text-panel {
+      background: var(--panel-strong);
+    }
+
+    .tape {
+      position: absolute;
+      height: 28px;
+      background: rgba(201, 162, 39, 0.4);
+      border: 1px solid rgba(201, 162, 39, 0.55);
+      transform: rotate(-2deg);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .slide-label {
+      font-family: var(--label);
+      font-size: 48px;
+      color: var(--teal-wash);
+      margin: 0 0 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .slide-headline {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 108px;
+      line-height: 0.95;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .slide-tag {
+      font-family: var(--label);
+      font-size: 52px;
+      line-height: 1.2;
+      margin: 18px 0 0;
+      color: var(--ink-soft);
+    }
+
+    .slide-body {
+      font-family: var(--body);
+      font-size: 42px;
+      line-height: 1.36;
+      margin: 0;
+      color: var(--ink);
+      font-weight: 400;
+    }
+
+    .slide--dense .text-panel {
+      padding: 26px 28px 28px;
+    }
+    .slide--dense .slide-body {
+      font-size: 34px;
+      line-height: 1.38;
+    }
+    .slide--dense .slide-label {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    .gold-rule {
+      display: block;
+      width: 72px;
+      height: 4px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin-top: 18px;
+    }
+
+    .slide-footer {
+      position: absolute;
+      z-index: 4;
+      left: 59px;
+      right: 59px;
+      bottom: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-foot {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0.92;
+    }
+    .brand-foot img {
+      width: 30px;
+      height: 30px;
+      display: block;
+    }
+    .brand-foot span {
+      font-family: var(--body);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--cream);
+      letter-spacing: 0.01em;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+    }
+
+    .slide-index {
+      font-family: var(--label);
+      font-size: 34px;
+      color: rgba(242, 235, 224, 0.9);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Slide 1: panel near bottom, above footer */
+    .slide-1 .text-stack {
+      top: auto;
+      bottom: 140px;
+      max-width: 720px;
+    }
+    .slide-1 .text-panel { padding: 40px 40px 36px; }
+    .slide-1 .tape { width: 130px; top: auto; bottom: 485px; left: 48px; }
+
+    .slide-2 .text-stack { top: 140px; max-width: 700px; }
+    .slide-2 .tape { width: 100px; top: 118px; left: 48px; }
+
+    .slide-3 .text-stack { top: 72px; max-width: 760px; }
+    .slide-3 .tape { width: 110px; top: 50px; left: 70px; }
+
+    .slide-4 .text-stack { top: 160px; }
+    .slide-4 .tape { width: 95px; top: 138px; left: 52px; }
+
+    .slide-5 .text-stack { top: 56px; max-width: 780px; margin-left: auto; }
+    .slide-5 .tape { width: 120px; top: 36px; right: 64px; left: auto; transform: rotate(2deg); }
+
+    [contenteditable]:focus {
+      outline: 2px dashed var(--gold);
+      outline-offset: 4px;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .no-export { display: none !important; }
+      .artboards { gap: 0; }
+      .slide {
+        box-shadow: none;
+        break-after: page;
+        page-break-after: always;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-export">
+    <h1>Etsy &amp; AI — Instagram carousel (1080×1080)</h1>
+    <p>Click any text to edit. Export: screenshot each slide (one 1080×1080 crop). Upload to Instagram in order 1→5.</p>
+    <p>Photos: <code>assets/images/instagram-etsy-ai/*.webp</code> — regenerate with <code>npm run media:images</code> after dropping JPGs in <code>_raw/images/instagram-etsy-ai/</code>.</p>
+    <p>Local: <code>http://localhost/webstar-business-solutions/docs/client-ops/assets/instagram-etsy-ai-carousel.html</code></p>
+  </div>
+
+  <div class="artboards">
+
+    <article class="slide slide-1" aria-label="Slide 1 of 5 — Hook">
+      <div class="tape" aria-hidden="true"></div>
+      <div class="text-stack">
+        <div class="text-panel">
+          <h2 class="slide-headline" contenteditable="true" spellcheck="true">We've Lost Etsy to AI</h2>
+          <p class="slide-tag" contenteditable="true" spellcheck="true">What to know and where you should go.</p>
+          <span class="gold-rule" aria-hidden="true"></span>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div class="brand-foot">
+          <img src="../../../assets/images/star-icon-teal.png" alt="">
+          <span>Webstar Business Services</span>
+        </div>
+        <span class="slide-index">1 / 5</span>
+      </footer>
+    </article>
+
+    <article class="slide slide-2" aria-label="Slide 2 of 5 — What changed">
+      <div class="tape" aria-hidden="true"></div>
+      <div class="text-stack">
+        <div class="text-panel">
+          <p class="slide-label" contenteditable="true">What changed</p>
+          <p class="slide-body" contenteditable="true" spellcheck="true">Taking effect December 16th, Etsy will begin allowing AI companies to scrape its platform and seller content to train large AI models.</p>
+          <span class="gold-rule" aria-hidden="true"></span>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div class="brand-foot">
+          <img src="../../../assets/images/star-icon-teal.png" alt="">
+          <span>Webstar Business Services</span>
+        </div>
+        <span class="slide-index">2 / 5</span>
+      </footer>
+    </article>
+
+    <article class="slide slide-3 slide--dense" aria-label="Slide 3 of 5 — Exodus">
+      <div class="tape" aria-hidden="true"></div>
+      <div class="text-stack">
+        <div class="text-panel">
+          <p class="slide-label" contenteditable="true">Exodus</p>
+          <p class="slide-body" contenteditable="true" spellcheck="true">Thousands of Etsy sellers are switching away from Etsy to protect their artistic and intellectual property. AI platforms are going to be able to scrape Etsy's platform and use it to make their models better at making fake, AI-generated content.</p>
+          <span class="gold-rule" aria-hidden="true"></span>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div class="brand-foot">
+          <img src="../../../assets/images/star-icon-gold.png" alt="">
+          <span>Webstar Business Services</span>
+        </div>
+        <span class="slide-index">3 / 5</span>
+      </footer>
+    </article>
+
+    <article class="slide slide-4" aria-label="Slide 4 of 5 — Why it matters">
+      <div class="tape" aria-hidden="true"></div>
+      <div class="text-stack">
+        <div class="text-panel">
+          <p class="slide-label" contenteditable="true">Why it matters</p>
+          <p class="slide-body" contenteditable="true" spellcheck="true">Uniqueness and creativity is what makes humanity unique. Etsy opening its arms to AI is just another step in violating creative and intellectual rights.</p>
+          <span class="gold-rule" aria-hidden="true"></span>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div class="brand-foot">
+          <img src="../../../assets/images/star-icon-teal.png" alt="">
+          <span>Webstar Business Services</span>
+        </div>
+        <span class="slide-index">4 / 5</span>
+      </footer>
+    </article>
+
+    <article class="slide slide-5 slide--dense" aria-label="Slide 5 of 5 — Takeaway">
+      <div class="tape" aria-hidden="true"></div>
+      <div class="text-stack">
+        <div class="text-panel">
+          <p class="slide-label" contenteditable="true">Takeaway</p>
+          <p class="slide-body" contenteditable="true" spellcheck="true">Leaving Etsy after years of sales can be daunting, but getting on your own, independent website is the answer. Independent websites from Webstar can be built to block AI scrapers and protect rights over your content. Click the links in bio or give me a call to learn more — Ian, Webstar Business Services.</p>
+          <span class="gold-rule" aria-hidden="true"></span>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div class="brand-foot">
+          <img src="../../../assets/images/star-icon-teal.png" alt="">
+          <span>Webstar Business Services</span>
+        </div>
+        <span class="slide-index">5 / 5</span>
+      </footer>
+    </article>
+
+  </div>
+</body>
+</html>

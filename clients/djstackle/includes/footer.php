@@ -40,6 +40,7 @@ declare(strict_types=1);
     </div>
     <div class="container footer-bottom">
         <span>&copy; <?= date('Y') ?> <?= \Webstar\Shop\Helpers::e($company_name) ?></span>
+        <span class="footer-powered">Powered by <a href="<?= \Webstar\Shop\Helpers::e($powered_by_url ?? 'https://www.webstarbusinessservices.com/') ?>" rel="noopener noreferrer"><?= \Webstar\Shop\Helpers::e($powered_by_label ?? 'Webstar Business Services') ?></a></span>
         <?php if (!empty($shopConfig) && $shopConfig->demoMode): ?>
             <span class="demo-pill">Demo mode — Square sandbox not connected</span>
         <?php endif; ?>

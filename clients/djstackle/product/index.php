@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require dirname(__DIR__) . '/includes/config.php';
+require_once dirname(__DIR__) . '/includes/review-helpers.php';
 
 use Webstar\Shop\Helpers;
 use Webstar\Shop\Reviews;
@@ -43,6 +44,23 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     $product = $shopCatalog->getBySlug($slug);
 }
 
+$catalogKey = review_catalog_key_from_slug((string) ($product['slug'] ?? ''));
+$facebookReviewRows = is_file(dirname(__DIR__) . '/seed/reviews-facebook.php')
+    ? require dirname(__DIR__) . '/seed/reviews-facebook.php'
+    : [];
+$facebookForProduct = [];
+foreach (reviews_normalize_facebook(is_array($facebookReviewRows) ? $facebookReviewRows : []) as $fbReview) {
+    $keys = $fbReview['catalog_keys'] ?? [];
+    if ($catalogKey !== null && is_array($keys) && in_array($catalogKey, $keys, true)) {
+        $facebookForProduct[] = $fbReview;
+    }
+}
+$productReviews = reviews_sort_by_body_length_desc(array_merge(
+    reviews_normalize_sqlite(is_array($product['reviews'] ?? null) ? $product['reviews'] : []),
+    $facebookForProduct,
+));
+$productReviewsVisible = 5;
+
 $variations = $product['variations'];
 $selected = $variations[0] ?? null;
 foreach ($variations as $v) {
@@ -52,6 +70,10 @@ foreach ($variations as $v) {
     }
 }
 $requires_line_note = $shopConfig->requiresLineNote((string) ($product['slug'] ?? ''));
+$river_ready_custom_picker = ($product['slug'] ?? '') === 'river-ready-box' && $requires_line_note;
+$river_ready_box_sizes = ['Small', 'Large'];
+$river_ready_jig_styles = ['Round Ball', 'Walleye', 'Walleye 1.5 oz'];
+$river_ready_weights = Helpers::jigWeightChipOptions();
 // Force explicit option picks before color note / add-to-cart for note-required products.
 if ($requires_line_note) {
     $selected = null;
@@ -72,7 +94,8 @@ $og_type = 'product';
 $canonical_path = '/product/?slug=' . rawurlencode($product['slug']);
 $body_class = 'product-page';
 $body_attrs = 'data-product-id="' . Helpers::e($product['id']) . '"'
-    . ($requires_line_note ? ' data-line-note-required="1"' : '');
+    . ($requires_line_note ? ' data-line-note-required="1"' : '')
+    . ($river_ready_custom_picker ? ' data-river-ready-picker="1"' : '');
 $json_ld = [
     $seo->productJsonLd($product),
     $seo->breadcrumbJsonLd([
@@ -154,7 +177,34 @@ foreach ($variations as $v) {
         </div>
 
         <div class="product-options">
-          <?php if ($options && count($variations) > 1): ?>
+          <?php if ($river_ready_custom_picker): ?>
+            <div class="river-ready-picker" data-river-ready-picker-root>
+              <fieldset class="river-ready-field">
+                <legend>Box size</legend>
+                <div class="variation-list" role="radiogroup" aria-label="Box size" data-rr-box-size>
+                  <?php foreach ($river_ready_box_sizes as $size): ?>
+                    <button type="button" role="radio" data-rr-value="<?= Helpers::e($size) ?>" aria-checked="false"><?= Helpers::e($size) ?></button>
+                  <?php endforeach; ?>
+                </div>
+              </fieldset>
+              <fieldset class="river-ready-field">
+                <legend>Jig style</legend>
+                <div class="variation-list" role="radiogroup" aria-label="Jig style" data-rr-jig-style>
+                  <?php foreach ($river_ready_jig_styles as $style): ?>
+                    <button type="button" role="radio" data-rr-value="<?= Helpers::e($style) ?>" aria-checked="false"><?= Helpers::e($style) ?></button>
+                  <?php endforeach; ?>
+                </div>
+              </fieldset>
+              <fieldset class="river-ready-field" data-rr-weight-wrap>
+                <legend>Jig weight</legend>
+                <div class="variation-list river-ready-weights" role="radiogroup" aria-label="Jig weight" data-rr-weight>
+                  <?php foreach ($river_ready_weights as [$weightLabel, $weightNote]): ?>
+                    <button type="button" role="radio" data-rr-value="<?= Helpers::e($weightLabel) ?>" data-rr-note="<?= Helpers::e($weightNote) ?>" aria-checked="false"><?= Helpers::e($weightLabel) ?></button>
+                  <?php endforeach; ?>
+                </div>
+              </fieldset>
+            </div>
+          <?php elseif ($options && count($variations) > 1): ?>
             <div class="option-groups<?= $requires_line_note ? ' option-groups--flat' : '' ?>" data-option-picker>
               <?php foreach ($options as $opt): ?>
                 <details class="option-group option-dropdown" data-option-group="<?= Helpers::e($opt['name']) ?>"<?= $requires_line_note ? ' open' : '' ?>>
@@ -163,7 +213,7 @@ foreach ($variations as $v) {
                     <span class="muted option-dropdown-value" data-option-current><?= Helpers::e($selected['option_values'][$opt['name']] ?? 'Choose…') ?></span>
                   </summary>
                   <div class="variation-list option-dropdown-panel" role="radiogroup" aria-label="<?= Helpers::e($opt['name']) ?>">
-                    <?php foreach ($opt['values'] as $val): ?>
+                    <?php foreach (Helpers::sortOptionValues((string) $opt['name'], array_map('strval', $opt['values'])) as $val): ?>
                       <button type="button" role="radio"
                         data-option-name="<?= Helpers::e($opt['name']) ?>"
                         data-option-value="<?= Helpers::e($val) ?>"
@@ -200,7 +250,7 @@ foreach ($variations as $v) {
               <p class="muted product-line-note-help">
                 Small boxes: list <strong>4 colors</strong> (5 jig heads + matching plastics per color); 10 stinger hooks included.
                 Large boxes: list <strong>8 colors</strong> (5 per color); 20 stinger hooks included.
-                Name each color clearly (weights optional). Example: Fire Tiger, Purple Pearl, Chartreuse, Glow White.
+                Name each color on its own line. Example: Fire Tiger, Purple Pearl, Chartreuse, Glow White.
               </p>
               <textarea
                 id="line_note"
@@ -211,11 +261,13 @@ foreach ($variations as $v) {
                 required
                 disabled
                 aria-disabled="true"
-                placeholder="List your colors here…"
+                placeholder="<?= $river_ready_custom_picker ? 'Choose box size, jig style, and weight first…' : 'List your colors here…' ?>"
               ></textarea>
               <p class="flash err product-line-note-error" data-line-note-error hidden></p>
             </div>
-            <p class="muted product-line-note-hint" data-line-note-hint>Select a box size and jig style to enter your colors.</p>
+            <p class="muted product-line-note-hint" data-line-note-hint><?= $river_ready_custom_picker
+                ? 'Choose box size, jig style, and weight above, then list your colors.'
+                : 'Select a box size and jig style to enter your colors.' ?></p>
           <?php endif; ?>
         </div>
 
@@ -285,23 +337,35 @@ if (in_array((string) ($product['slug'] ?? ''), $custom_color_slugs, true)) {
 </section>
 <?php endif; ?>
 
-<section class="section">
-  <div class="container" style="display:grid;grid-template-columns:1.2fr .8fr;gap:1.5rem">
-    <div>
+<section class="section product-reviews-section">
+  <div class="container product-reviews-layout">
+    <div class="product-reviews-col">
       <h2>Reviews</h2>
-      <?php if (!$product['reviews']): ?>
+      <?php if ($productReviews === []): ?>
         <p class="muted">No reviews yet. Be the first.</p>
+      <?php else: ?>
+        <div class="product-reviews-list" data-product-reviews>
+          <?php foreach ($productReviews as $idx => $review): ?>
+            <?php
+              $show_product = false;
+              $isExtra = $idx >= $productReviewsVisible;
+            ?>
+            <div class="product-review-item<?= $isExtra ? ' is-extra' : '' ?>"<?= $isExtra ? ' hidden' : '' ?>>
+              <?php require dirname(__DIR__) . '/includes/partials/review-card.php'; ?>
+            </div>
+          <?php endforeach; ?>
+        </div>
+        <?php if (count($productReviews) > $productReviewsVisible): ?>
+          <button
+            type="button"
+            class="btn btn-secondary product-reviews-more"
+            data-product-reviews-more
+            aria-expanded="false"
+          >
+            See all <?= (int) count($productReviews) ?> reviews
+          </button>
+        <?php endif; ?>
       <?php endif; ?>
-      <?php foreach ($product['reviews'] as $r): ?>
-        <article class="review">
-          <div class="stars"><?= str_repeat('★', (int) $r['rating']) ?></div>
-          <p><?= Helpers::e($r['body']) ?></p>
-          <p class="muted">
-            — <?= Helpers::e($r['author_name']) ?>
-            <?php if ($r['is_verified']): ?><span class="badge verified">Verified buyer</span><?php endif; ?>
-          </p>
-        </article>
-      <?php endforeach; ?>
     </div>
     <form method="post" class="card review-form">
       <h3>Write a review</h3>

@@ -119,7 +119,8 @@ function webstar_clean_path(string $path): string
     }
 
     $static = [
-        'packages.php' => 'packages/',
+        'packages.php' => 'services/',
+        'services.php' => 'services/',
         'examples.php' => 'examples/',
         'about.php' => 'about/',
         'contact.php' => 'contact/',
@@ -139,14 +140,14 @@ function webstar_clean_path(string $path): string
         return $static[$path];
     }
 
-    if ($path === 'package.php') {
+    if ($path === 'package.php' || $path === 'service.php') {
         parse_str($query, $params);
         $slug = trim((string) ($params['slug'] ?? ''));
         if ($slug !== '') {
-            return 'packages/' . rawurlencode($slug) . '/';
+            return 'services/' . rawurlencode($slug) . '/';
         }
 
-        return 'packages/';
+        return 'services/';
     }
 
     if ($path === 'landing.php') {
@@ -164,7 +165,29 @@ function webstar_clean_path(string $path): string
 
 function webstar_package_url(string $slug, string $fragment = ''): string
 {
-    $url = webstar_url('packages/' . rawurlencode($slug) . '/');
+    return webstar_service_url($slug, $fragment);
+}
+
+function webstar_services(): array
+{
+    static $services = null;
+    if ($services === null) {
+        $services = require __DIR__ . '/services-data.php';
+    }
+
+    return $services;
+}
+
+function webstar_service_by_slug(string $slug): ?array
+{
+    $services = webstar_services();
+
+    return $services[$slug] ?? null;
+}
+
+function webstar_service_url(string $slug, string $fragment = ''): string
+{
+    $url = webstar_url('services/' . rawurlencode($slug) . '/');
     if ($fragment !== '') {
         $url .= '#' . ltrim($fragment, '#');
     }
@@ -240,9 +263,9 @@ function webstar_feature_labels(): array
 }
 
 /**
- * Monthly options: Care Plans and Website as a Service.
+ * Webstar Hosting tiers (monthly).
  *
- * @return array{care_plans: array<string, array>, waas: array}
+ * @return array{hosting: array<string, array>}
  */
 function webstar_plans(): array
 {
@@ -254,31 +277,56 @@ function webstar_plans(): array
     return $plans;
 }
 
-function webstar_care_plans(): array
+function webstar_hosting_plans(): array
 {
-    return webstar_plans()['care_plans'] ?? [];
+    return webstar_plans()['hosting'] ?? [];
 }
 
+/** @deprecated Use webstar_hosting_plans() */
+function webstar_care_plans(): array
+{
+    $hosting = webstar_hosting_plans();
+
+    return isset($hosting['base']) ? ['care' => $hosting['base']] : [];
+}
+
+/** @deprecated WaaS retired — returns empty structure for legacy includes */
 function webstar_waas(): array
 {
-    return webstar_plans()['waas'] ?? [];
+    return [
+        'slug' => '',
+        'title' => '',
+        'price' => '',
+        'period' => '',
+        'minimum_term' => '',
+        'meta_description' => '',
+        'summary' => '',
+        'includes' => [],
+        'ideal_for' => '',
+        'faq' => [],
+    ];
 }
 
 /**
- * Resolve an intake slug to a package, a care plan, or the WaaS offer.
+ * Resolve an intake slug to a service line or hosting tier.
  */
 function webstar_offer_by_slug(string $slug): ?array
 {
+    $service = webstar_service_by_slug($slug);
+    if ($service !== null) {
+        return $service;
+    }
+    foreach (webstar_hosting_plans() as $plan) {
+        if (($plan['slug'] ?? '') === $slug) {
+            return $plan;
+        }
+    }
     $package = webstar_package_by_slug($slug);
     if ($package !== null) {
         return $package;
     }
-    $plans = webstar_plans();
-    if (($plans['waas']['slug'] ?? '') === $slug) {
-        return $plans['waas'];
-    }
 
-    return $plans['care_plans'][$slug] ?? null;
+    return null;
 }
 
 function webstar_seo_pages(): array

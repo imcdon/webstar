@@ -19,7 +19,6 @@ if (!is_readable($bodyPath)) {
 }
 
 $currentPage = 'resources';
-$headerVariant = 'landing';
 $title = (string) ($article['title'] ?? $slug);
 $pageTitle = $title . ' | Webstar';
 $pageDescription = (string) ($article['meta_description'] ?? '');

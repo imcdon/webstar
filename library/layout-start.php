@@ -69,7 +69,9 @@ $ogImageUrl = webstar_absolute_url($ogImagePath);
         endforeach;
     endif;
     ?>
-    <link rel="preload" href="<?php echo webstar_h(webstar_url('assets/fonts/galano/GalanoClassicAltRegular.otf')); ?>" as="font" type="font/otf" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=Source+Sans+3:wght@400;600&amp;display=swap">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="<?php echo webstar_h($pageTitle); ?>">
     <meta name="twitter:description" content="<?php echo webstar_h($pageDescription); ?>">

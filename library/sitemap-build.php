@@ -25,7 +25,7 @@ function webstar_sitemap_entries(): array
 
     $root = dirname(__DIR__);
     $add('', $mtime($root . '/index.php'), '1.0');
-    $add('packages/', $mtime($root . '/packages.php'), '0.9');
+    $add('services/', $mtime($root . '/services.php'), '0.9');
     $add('plans/', $mtime($root . '/plans.php'), '0.9');
     $add('process/', $mtime($root . '/process.php'), '0.8');
     $add('examples/', $mtime($root . '/examples.php'), '0.7');
@@ -37,12 +37,12 @@ function webstar_sitemap_entries(): array
     $add('industries/', $mtime($root . '/industries.php'), '0.8');
     $add('resources/', $mtime($root . '/resources.php'), '0.8');
 
-    foreach (webstar_packages() as $pkg) {
-        $slug = (string) ($pkg['slug'] ?? '');
+    foreach (webstar_services() as $svc) {
+        $slug = (string) ($svc['slug'] ?? '');
         if ($slug === '') {
             continue;
         }
-        $add('packages/' . rawurlencode($slug) . '/', $today, '0.85');
+        $add('services/' . rawurlencode($slug) . '/', $today, '0.85');
     }
 
     foreach (webstar_seo_pages() as $seo) {

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instagram — Meet your web pro (Webstar)</title>
+  <style>
+    @font-face {
+      font-family: "Galano Classic Alt";
+      src: url("../../../assets/fonts/galano/GalanoClassicAltRegular.otf") format("opentype");
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Galano Classic Alt";
+      src: url("../../../assets/fonts/galano/GalanoClassicAltSemiBold.otf") format("opentype");
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Galano Classic Alt";
+      src: url("../../../assets/fonts/galano/GalanoClassicAltBold.otf") format("opentype");
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    :root {
+      --ink: #0a2f2c;
+      --ink-soft: #4b5c58;
+      --cream: #f2ebe0;
+      --gold: #c9a227;
+      --night: #04191a;
+      --font: "Galano Classic Alt", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 24px;
+      font-family: var(--font);
+      background: #1a2422;
+      color: var(--cream);
+    }
+
+    .no-export {
+      max-width: 40rem;
+      margin: 0 auto 1.5rem;
+      padding: 1rem 1.25rem;
+      background: #f4efe6;
+      color: var(--ink-soft);
+      border-radius: 6px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .no-export h1 { margin: 0 0 0.4rem; font-size: 1.1rem; color: var(--ink); }
+    .no-export code { font-size: 12px; }
+
+    /* Instagram portrait 4:5 */
+    .slide {
+      width: 1080px;
+      height: 1350px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--night);
+      background-image: url("../../../assets/images/instagram-etsy-ai/about-me-bg.webp");
+      background-size: cover;
+      background-position: center 42%;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(4, 25, 26, 0.22) 0%,
+        rgba(4, 25, 26, 0.35) 45%,
+        rgba(4, 25, 26, 0.72) 100%
+      );
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .panel {
+      position: absolute;
+      z-index: 2;
+      left: 88px;
+      right: 88px;
+      top: 88px;
+      bottom: 88px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 4px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
+      padding: 26px 28px 24px;
+      overflow: hidden;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-inner {
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .panel-inner::after {
+      content: "";
+      display: table;
+      clear: both;
+    }
+
+    .photo-wrap {
+      float: left;
+      width: 420px;
+      margin: 0 28px 20px 0;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .photo-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .headline {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 68px;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      margin: 0 0 16px;
+      color: var(--ink);
+    }
+
+    .bio {
+      font-family: var(--font);
+      font-size: 33px;
+      font-weight: 400;
+      line-height: 1.4;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .bio p {
+      margin: 0 0 18px;
+    }
+
+    .bio p:last-child {
+      margin-bottom: 0;
+    }
+
+    .panel-signoff {
+      flex-shrink: 0;
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid rgba(10, 47, 44, 0.14);
+    }
+
+    .bio-signoff {
+      font-family: var(--font);
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .gold-rule {
+      display: block;
+      width: 48px;
+      height: 3px;
+      background: var(--gold);
+      margin-top: 12px;
+    }
+
+    [contenteditable]:focus {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .no-export { display: none !important; }
+      .slide { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-export">
+    <h1>About Me — Instagram 4:5 (1080×1350)</h1>
+    <p>Click text to edit. Screenshot the portrait artboard for Instagram.</p>
+    <p>Local: <code>http://localhost/webstar-business-solutions/docs/client-ops/assets/instagram-meet-your-web-pro.html</code></p>
+  </div>
+
+  <article class="slide" aria-label="About Me Instagram post">
+    <div class="panel">
+      <div class="panel-inner">
+        <div class="photo-wrap">
+          <img
+            src="../../../assets/images/ian-pic.webp"
+            alt="Ian McDonnell, Webstar Business Services"
+            width="420"
+            height="560"
+          >
+        </div>
+        <h1 class="headline" contenteditable="true">About Me</h1>
+        <div class="bio" contenteditable="true" spellcheck="true">
+          <p>Hi, my name is Ian and I am the founder of Webstar Business Services LLC! I started Webstar with the goal of providing valuable web development services for small businesses in Metro Detroit and around the world. In my time away from Webstar, I'm a full time college student in my senior year, and an avid outdoorsman.</p>
+          <p>Even if you're not a techy person, you should be able to have a user friendly and efficient website that works to enhance your brand and user experience.</p>
+          <p>Please check out my client examples, package details, and more on my website. Link is in my Bio!</p>
+        </div>
+      </div>
+      <div class="panel-signoff">
+        <p class="bio-signoff" contenteditable="true">— Ian McDonnell | Founder, Webstar Business Services LLC</p>
+        <span class="gold-rule" aria-hidden="true"></span>
+      </div>
+    </div>
+  </article>
+</body>
+</html>

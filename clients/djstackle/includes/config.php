@@ -12,6 +12,9 @@ $site_tagline = 'Home of the Chip-Free Jig — plus River Ready boxes, Arctic Sp
 $site_description = "DJ's Tackle is the home of the Chip-Free Jig — hand-painted walleye jig heads from Sterling Heights, MI. River Ready boxes, stinger hooks, bottom bouncers, and Arctic Spinners.";
 $company_name = "DJ's Tackle LLC";
 
+$powered_by_label = 'Webstar Business Services';
+$powered_by_url = 'https://www.webstarbusinessservices.com/';
+
 /** Flagship product slug after Square rename (legacy: walleye-jigs-2-pack). */
 $chip_free_jig_slug = 'chip-free-walleye-jigs-2-pack';
 $chip_free_jig_slug_legacy = 'walleye-jigs-2-pack';
@@ -38,8 +41,24 @@ $hours = [
 ];
 
 $social = [
-    'facebook' => '',
+    'facebook' => 'https://www.facebook.com/profile.php?id=100091350194809&sk=reviews',
     'instagram' => '',
+];
+
+/** Public review profiles — update URLs from Google Business Profile / Yelp dashboard. */
+$review_profiles = [
+    'google' => [
+        'label' => 'Google reviews',
+        'url' => 'https://www.google.com/maps/search/?api=1&query=DJ%27s+Tackle+LLC+Sterling+Heights+MI+48313',
+    ],
+    'yelp' => [
+        'label' => 'Yelp',
+        'url' => 'https://www.yelp.com/search?find_desc=DJ%27s+Tackle&find_loc=Sterling+Heights%2C+MI',
+    ],
+    'facebook' => [
+        'label' => 'Facebook',
+        'url' => 'https://www.facebook.com/profile.php?id=100091350194809&sk=reviews',
+    ],
 ];
 
 $ga4_measurement_id = '';
@@ -96,20 +115,24 @@ $retail_stores = [
     ],
 ];
 
-$shop_config_file = __DIR__ . '/shop-config.php';
-if (!is_file($shop_config_file)) {
-    $shop_config_file = __DIR__ . '/shop-config.example.php';
-}
-$shop_config_path = $shop_config_file;
-
-$shopConfig = require dirname(__DIR__, 2) . '/shared/shop/bootstrap.php';
-
 $host = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
 if (str_contains($host, 'localhost') || str_contains($host, '127.0.0.1')) {
     global $base_path;
     $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
     $site_url = $scheme . '://' . $host . ($base_path ?? '');
 }
+
+$shop_config_file = __DIR__ . '/shop-config.php';
+if (!is_file($shop_config_file)) {
+    $shop_config_file = __DIR__ . '/shop-config.example.php';
+}
+$shop_config_path = $shop_config_file;
+$shop_config = require $shop_config_file;
+if (is_array($shop_config)) {
+    $shop_config['site_url'] = rtrim($site_url, '/');
+}
+
+$shopConfig = require dirname(__DIR__, 2) . '/shared/shop/bootstrap.php';
 
 if (!class_exists('Helpers', false)) {
     class_alias(\Webstar\Shop\Helpers::class, 'Helpers');

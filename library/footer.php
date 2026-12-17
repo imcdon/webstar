@@ -19,8 +19,8 @@ $seoFooter = webstar_seo_footer_links(6);
                 <p class="site-footer__sitemap-title">Sitemap</p>
                 <ul class="site-footer__sitemap-list">
                     <li><a href="<?php echo webstar_h(webstar_url('index.php')); ?>" class="site-footer__link">Home</a></li>
-                    <li><a href="<?php echo webstar_h(webstar_url('packages.php')); ?>" class="site-footer__link">Packages</a></li>
-                    <li><a href="<?php echo webstar_h(webstar_url('plans.php')); ?>" class="site-footer__link">Monthly Plans</a></li>
+                    <li><a href="<?php echo webstar_h(webstar_url('services.php')); ?>" class="site-footer__link">Services</a></li>
+                    <li><a href="<?php echo webstar_h(webstar_url('plans.php')); ?>" class="site-footer__link">Hosting</a></li>
                     <li><a href="<?php echo webstar_h(webstar_url('process.php')); ?>" class="site-footer__link">Process</a></li>
                     <li><a href="<?php echo webstar_h(webstar_url('resources.php')); ?>" class="site-footer__link">Resources</a></li>
                     <li><a href="<?php echo webstar_h(webstar_url('service-areas.php')); ?>" class="site-footer__link">Service areas</a></li>

@@ -1,38 +1,58 @@
 (function () {
-    var MOBILE_BREAKPOINT = 768;
     var header = document.querySelector('.site-header');
     var toggle = document.querySelector('.site-header__menu-toggle');
+    var nav = document.getElementById('site-nav');
 
     if (!header || !toggle) {
         return;
     }
 
-    function isMobile() {
-        return window.matchMedia('(max-width: ' + MOBILE_BREAKPOINT + 'px)').matches;
+    if (nav) {
+        nav.inert = !header.classList.contains('site-header--nav-open');
     }
 
     function setMenuOpen(open) {
         header.classList.toggle('site-header--nav-open', open);
         toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
         toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        if (nav) {
+            nav.inert = !open;
+            if (open) {
+                nav.removeAttribute('inert');
+            } else {
+                nav.setAttribute('inert', '');
+            }
+        }
     }
 
     function closeMenu() {
         setMenuOpen(false);
     }
 
-    toggle.addEventListener('click', function () {
-        if (!isMobile()) {
-            return;
-        }
+    toggle.addEventListener('click', function (event) {
+        event.stopPropagation();
         setMenuOpen(!header.classList.contains('site-header--nav-open'));
     });
 
-    window.addEventListener('resize', function () {
-        if (!isMobile()) {
-            closeMenu();
+    if (nav) {
+        nav.addEventListener('click', function (event) {
+            if (event.target.closest('a')) {
+                closeMenu();
+            }
+        });
+    }
+
+    document.addEventListener('click', function (event) {
+        if (!header.classList.contains('site-header--nav-open')) {
+            return;
         }
+        if (header.contains(event.target)) {
+            return;
+        }
+        closeMenu();
     });
+
+    window.addEventListener('resize', closeMenu);
 
     document.addEventListener('keydown', function (event) {
         if (event.key === 'Escape' && header.classList.contains('site-header--nav-open')) {

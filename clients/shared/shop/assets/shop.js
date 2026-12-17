@@ -36,6 +36,33 @@
     return document.body.getAttribute('data-line-note-required') === '1';
   }
 
+  function riverReadyPicker() {
+    return document.body.getAttribute('data-river-ready-picker') === '1';
+  }
+
+  function isRiverReadyWalleye15Style(style) {
+    return /walleye\s*1\.5/i.test(String(style ?? ''));
+  }
+
+  function riverReadyWeightNote() {
+    const styleBtn = qs('[data-rr-jig-style] [aria-checked="true"]');
+    const style = styleBtn ? styleBtn.getAttribute('data-rr-value') : '';
+    if (isRiverReadyWalleye15Style(style)) {
+      return '1.5 oz';
+    }
+    const wtEl = qs('[data-rr-weight] [aria-checked="true"]');
+    if (!wtEl) return '';
+    return (wtEl.getAttribute('data-rr-note') || wtEl.getAttribute('data-rr-value') || '').trim();
+  }
+
+  function riverReadySelectionsComplete() {
+    const boxBtn = qs('[data-rr-box-size] [aria-checked="true"]');
+    const styleBtn = qs('[data-rr-jig-style] [aria-checked="true"]');
+    if (!boxBtn || !styleBtn) return false;
+    if (isRiverReadyWalleye15Style(styleBtn.getAttribute('data-rr-value'))) return true;
+    return !!qs('[data-rr-weight] [aria-checked="true"]');
+  }
+
   function setLineNoteEnabled(enabled) {
     const note = qs('[data-line-note]');
     const wrap = qs('[data-line-note-wrap]');
@@ -93,16 +120,31 @@
       e.preventDefault();
       const variationId = addBtn.getAttribute('data-variation-id') || qs('[name="variation_id"]')?.value;
       const qty = qs('[name="qty"]')?.value || addBtn.getAttribute('data-qty') || '1';
-      if (!variationId) return;
+      if (!variationId) {
+        if (riverReadyPicker()) {
+          showLineNoteError('Choose box size, jig style, and weight before adding to cart.');
+        }
+        return;
+      }
 
       let lineNote = '';
       if (lineNoteRequired()) {
+        if (riverReadyPicker() && !riverReadySelectionsComplete()) {
+          showLineNoteError('Choose box size, jig style, and weight before adding to cart.');
+          return;
+        }
         const noteEl = qs('[data-line-note]');
         lineNote = (noteEl && noteEl.value ? noteEl.value : '').trim();
         if (!lineNote) {
           showLineNoteError('Please describe your color selections before adding to cart.');
           if (noteEl && !noteEl.disabled) noteEl.focus();
           return;
+        }
+        if (riverReadyPicker()) {
+          const box = qs('[data-rr-box-size] [aria-checked="true"]').getAttribute('data-rr-value');
+          const style = qs('[data-rr-jig-style] [aria-checked="true"]').getAttribute('data-rr-value');
+          const wt = riverReadyWeightNote();
+          lineNote = 'Box size: ' + box + '\nJig style: ' + style + '\nJig weight: ' + wt + '\n\n' + lineNote;
         }
         showLineNoteError('');
       }
@@ -117,6 +159,13 @@
         if (lineNoteRequired()) {
           const noteEl = qs('[data-line-note]');
           if (noteEl) noteEl.value = '';
+          if (riverReadyPicker()) {
+            qsa('[data-rr-box-size] [data-rr-value], [data-rr-jig-style] [data-rr-value], [data-rr-weight] [data-rr-value]').forEach((b) => {
+              b.setAttribute('aria-checked', 'false');
+            });
+            applyVariation(null);
+            document.dispatchEvent(new CustomEvent('river-ready-reset'));
+          }
         }
       } catch (err) {
         if (lineNoteRequired()) {
@@ -204,6 +253,135 @@
     });
   });
 
+  // River Ready: box size + jig style (Square SKU) + jig weight + colors.
+  (function initRiverReadyPicker() {
+    if (!riverReadyPicker()) return;
+    const root = qs('[data-river-ready-picker-root]');
+    const dataEl = qs('[data-variations-json]');
+    if (!root || !dataEl) return;
+    let variations = [];
+    try { variations = JSON.parse(dataEl.textContent || '[]'); } catch (_) { return; }
+
+    const state = { boxSize: '', jigStyle: '', weight: '' };
+
+    function findVariation(boxSize, jigStyle) {
+      if (!boxSize || !jigStyle) return null;
+      let v = variations.find((x) => {
+        const o = x.options || {};
+        return o['Box Size'] === boxSize && o['Jig Style'] === jigStyle;
+      });
+      if (!v) {
+        v = variations.find((x) => {
+          if (x.sold_out) return false;
+          const n = (x.name || '').toLowerCase();
+          const boxOk = n.includes(boxSize.toLowerCase());
+          const styleKey = jigStyle.toLowerCase();
+          const styleOk = styleKey.includes('round')
+            ? n.includes('round')
+            : (styleKey.includes('1.5') ? n.includes('1.5') : n.includes('walleye') && !n.includes('1.5') && !n.includes('round'));
+          return boxOk && styleOk;
+        });
+      }
+      return v || null;
+    }
+
+    function weightPickerRequired() {
+      return state.jigStyle !== '' && !isRiverReadyWalleye15Style(state.jigStyle);
+    }
+
+    function selectionsComplete() {
+      if (!state.boxSize || !state.jigStyle) return false;
+      if (isRiverReadyWalleye15Style(state.jigStyle)) return true;
+      return !!state.weight;
+    }
+
+    function updateLineNotePlaceholder() {
+      const noteEl = qs('[data-line-note]');
+      if (!noteEl) return;
+      if (!selectionsComplete()) {
+        noteEl.placeholder = weightPickerRequired()
+          ? 'Choose box size, jig style, and weight first…'
+          : 'Choose box size and jig style first…';
+      } else if (state.boxSize === 'Small') {
+        noteEl.placeholder = 'List 4 colors (one per line), e.g. Fire Tiger, Purple Pearl…';
+      } else {
+        noteEl.placeholder = 'List 8 colors (one per line), e.g. Fire Tiger, Purple Pearl…';
+      }
+    }
+
+    function refresh() {
+      const skuReady = state.boxSize && state.jigStyle;
+      const v = skuReady ? findVariation(state.boxSize, state.jigStyle) : null;
+      const enableNote = selectionsComplete() && v && !v.sold_out;
+      applyVariation(v || null);
+      if (lineNoteRequired()) {
+        setLineNoteEnabled(enableNote);
+      }
+      const add = qs('[data-add-to-cart]');
+      if (add) {
+        add.disabled = !enableNote;
+      }
+      const hint = qs('[data-line-note-hint]');
+      if (hint) hint.hidden = selectionsComplete();
+      const weightWrap = qs('[data-rr-weight-wrap]');
+      if (weightWrap) {
+        weightWrap.hidden = !(state.jigStyle && weightPickerRequired());
+      }
+      updateLineNotePlaceholder();
+    }
+
+    function selectInGroup(group, btn) {
+      if (!btn || !group || !group.contains(btn)) return;
+      const val = btn.getAttribute('data-rr-value');
+      if (!val) return;
+      if (group.hasAttribute('data-rr-box-size')) state.boxSize = val;
+      else if (group.hasAttribute('data-rr-jig-style')) {
+        state.jigStyle = val;
+        if (isRiverReadyWalleye15Style(val)) {
+          state.weight = '';
+          qsa('[data-rr-weight] [data-rr-value]').forEach((b) => {
+            b.setAttribute('aria-checked', 'false');
+          });
+        }
+      } else state.weight = val;
+      qsa('[data-rr-value]', group).forEach((b) => {
+        b.setAttribute('aria-checked', b === btn ? 'true' : 'false');
+      });
+      refresh();
+    }
+
+    root.addEventListener('click', (e) => {
+      const boxBtn = e.target.closest('[data-rr-box-size] [data-rr-value]');
+      if (boxBtn) {
+        e.preventDefault();
+        selectInGroup(qs('[data-rr-box-size]'), boxBtn);
+        return;
+      }
+      const styleBtn = e.target.closest('[data-rr-jig-style] [data-rr-value]');
+      if (styleBtn) {
+        e.preventDefault();
+        selectInGroup(qs('[data-rr-jig-style]'), styleBtn);
+        return;
+      }
+      const wtBtn = e.target.closest('[data-rr-weight] [data-rr-value]');
+      if (wtBtn) {
+        e.preventDefault();
+        selectInGroup(qs('[data-rr-weight]'), wtBtn);
+      }
+    });
+
+    document.addEventListener('river-ready-reset', () => {
+      state.boxSize = '';
+      state.jigStyle = '';
+      state.weight = '';
+      updateLineNotePlaceholder();
+      const hint = qs('[data-line-note-hint]');
+      if (hint) hint.hidden = false;
+    });
+
+    refresh();
+  })();
+
   // Option-group picker (Size × Color …)
   (function initOptionPicker() {
     const picker = qs('[data-option-picker]');
@@ -236,7 +414,7 @@
           btn.setAttribute('aria-checked', current[name] === val ? 'true' : 'false');
         });
         const label = qs('[data-option-group="' + CSS.escape(name) + '"] [data-option-current]', picker);
-        if (label) label.textContent = current[name] || '';
+        if (label) label.textContent = current[name] || 'Choose…';
       });
 
       const complete = groups.every((name) => current[name]);
@@ -329,7 +507,7 @@
   })();
 
   // Products without option picker but with line-note requirement: enable when variation selected
-  if (lineNoteRequired() && !qs('[data-option-picker]')) {
+  if (lineNoteRequired() && !qs('[data-option-picker]') && !riverReadyPicker()) {
     const vid = qs('[name="variation_id"]')?.value;
     setLineNoteEnabled(!!vid);
   }

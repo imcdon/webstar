@@ -12,7 +12,6 @@ if ($page === null) {
 }
 
 $currentPage = '';
-$headerVariant = 'landing';
 $pageTitle = (string) $page['title'] . ' | Webstar';
 $pageDescription = (string) $page['meta_description'];
 $canonicalPath = rawurlencode($slug) . '/';

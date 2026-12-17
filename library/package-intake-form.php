@@ -31,12 +31,12 @@ $bookUrl = webstar_url('book.php');
 $phoneDisplay = webstar_phone_display();
 $phoneHref = webstar_phone_href();
 
-$websiteTiers = [
-    'simple-website' => 'Simple Website (3–5 pages, simple, call to book)',
-    'business-website' => 'Business Website (5–10 pages, booking/ecommerce installed, custom flyers, banners, and more)',
-    'business-growth-website' => 'Business Growth Website (10+ pages, booking/ecommerce, SEO, custom services)',
-    'hosting' => 'Hosting (switch to Webstar hosting, free add-ons and changes, routine maintenance and upkeep)',
-];
+$websiteTiers = [];
+foreach (webstar_services() as $slug => $svc) {
+    $websiteTiers[$slug] = (string) ($svc['nav_label'] ?? $svc['title'] ?? $slug);
+}
+$websiteTiers['hosting-base'] = 'Webstar Hosting — Base ($50/mo)';
+$websiteTiers['hosting-extended'] = 'Webstar Hosting — Extended ($100/mo)';
 $serviceOptions = [
     'google-business-profile' => 'Google Business Profile (Google Maps)',
     'apple-maps' => 'Apple Maps',
