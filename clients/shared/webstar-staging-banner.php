@@ -6,7 +6,19 @@
  */
 declare(strict_types=1);
 
-$webstar_staging_notes = trim((string) ($webstar_staging_notes ?? ''));
+if (is_array($webstar_staging_notes ?? null)) {
+    $parts = [];
+    foreach ($webstar_staging_notes as $k => $v) {
+        $val = trim((string) $v);
+        if ($val === '') {
+            continue;
+        }
+        $parts[] = is_string($k) ? ($k . ': ' . $val) : $val;
+    }
+    $webstar_staging_notes = implode(' · ', $parts);
+} else {
+    $webstar_staging_notes = trim((string) ($webstar_staging_notes ?? ''));
+}
 ?>
 <style>
 .webstar-staging-banner {
