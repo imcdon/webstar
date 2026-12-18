@@ -28,7 +28,7 @@ include __DIR__ . '/library/layout-start.php';
     <p>Third-party embeds (maps, booking widgets, video players) may not fully meet AA on their own. Where we use them we provide an alternative path such as a phone number, address, or direct link. Client-supplied content (photos, PDFs, copy) is published as provided unless remediation is in scope.</p>
 
     <h2>Client websites</h2>
-    <p>Every Webstar build is checked against the practices above before launch. Accessibility conformance for a client site is a shared responsibility: Webstar delivers an accessible foundation; the client is responsible for content they add after handoff unless a Care Plan covers it. Webstar does not provide legal advice about accessibility obligations under the ADA or other laws.</p>
+    <p>Every Webstar build is checked against the practices above before launch. Accessibility conformance for a client site is a shared responsibility: Webstar delivers an accessible foundation; the client is responsible for content they add after handoff unless a Webstar Hosting plan covers it. Webstar does not provide legal advice about accessibility obligations under the ADA or other laws.</p>
 
     <h2>Report a problem</h2>
     <p>If you have difficulty using this site or a site we built, tell us and we will fix it or provide the information another way.</p>

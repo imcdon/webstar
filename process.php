@@ -4,7 +4,7 @@ require __DIR__ . '/library/helpers.php';
 $config = webstar_config();
 $currentPage = 'process';
 $pageTitle = 'Our Process — From Consultation to Launch | Webstar';
-$pageDescription = 'How a Webstar website project runs: a free consultation, design, build, review, launch, Google setup, 30-day fix window, then handoff or a Care Plan.';
+$pageDescription = 'How a Webstar website project runs: free 1-on-1 consultation, design, custom build, review, launch, and optional Webstar Hosting or self-hosted handoff.';
 $canonicalPath = 'process/';
 
 $steps = [
@@ -132,11 +132,5 @@ include __DIR__ . '/library/layout-start.php';
     </div>
 </section>
 
-<div class="cta-band">
-    <p>Ready to start step one?</p>
-    <div class="hero__actions">
-        <a class="home-section__btn home-section__btn--primary" href="<?php echo webstar_h(webstar_url('book.php')); ?>">Book a free 1-on-1</a>
-        <a class="home-section__btn home-section__btn--secondary" href="<?php echo webstar_h(webstar_url('intake.php')); ?>">Project intake</a>
-    </div>
-</div>
+<?php include __DIR__ . '/library/site-cta-band.php'; ?>
 <?php include __DIR__ . '/library/layout-end.php'; ?>

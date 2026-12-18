@@ -107,7 +107,7 @@ include __DIR__ . '/library/layout-start.php';
                     ]); ?>
                 </a>
                 <div class="article-author__text">
-                    <p><strong><a href="<?php echo webstar_h(webstar_url('about.php')); ?>">Ian McDonnell</a></strong> builds websites for <?php echo webstar_h(webstar_config()['service_area']); ?> through Webstar Business Services LLC — fixed packages from $350–$500, Business Website at $900–$1,800, custom growth builds at $2,500+, or Website as a Service at $150/month.</p>
+                    <p><strong><a href="<?php echo webstar_h(webstar_url('about.php')); ?>">Ian McDonnell</a></strong> builds custom-coded websites for <?php echo webstar_h(webstar_config()['service_area']); ?> through Webstar Business Services LLC — Base Websites starting at $500 (+$50/page over 6 pages), Integrations ($250–$500), Local SEO ($250+), custom Content ($250+), and optional Webstar Hosting from $50/month.</p>
                 </div>
             </div>
         </aside>
@@ -143,17 +143,12 @@ include __DIR__ . '/library/layout-start.php';
             </ul>
         <?php endif; ?>
 
-        <div class="landing-cta-band">
-            <?php if ($recommended !== null) : ?>
-                <a class="home-section__btn home-section__btn--primary" href="<?php echo webstar_h(webstar_url('book.php')); ?>">Book a 1-on-1</a>
-            <?php endif; ?>
-            <a class="home-section__btn home-section__btn--secondary" href="<?php echo webstar_h(webstar_url('contact.php')); ?>">Ask a question</a>
-        </div>
+        <?php include __DIR__ . '/library/site-cta-band.php'; ?>
 
         <p class="landing-content__footer-links">
             <a href="<?php echo webstar_h(webstar_url('resources.php')); ?>">All guides</a> ·
             <a href="<?php echo webstar_h(webstar_url('resources/feed/')); ?>">RSS feed</a> ·
-            <a href="<?php echo webstar_h(webstar_url('packages.php')); ?>">Packages</a>
+            <a href="<?php echo webstar_h(webstar_url('services.php')); ?>">Services</a>
         </p>
     </article>
 </div>

@@ -9,6 +9,7 @@ DirectoryIndex index.php
     Header always set X-Frame-Options "SAMEORIGIN"
     Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
     Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+    Header always unset X-Powered-By
 </IfModule>
 
 <IfModule mod_deflate.c>
@@ -17,12 +18,14 @@ DirectoryIndex index.php
 
 <IfModule mod_expires.c>
     ExpiresActive On
-    ExpiresByType text/css "access plus 7 days"
-    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType text/css "access plus 30 days"
+    ExpiresByType application/javascript "access plus 30 days"
     ExpiresByType image/jpeg "access plus 30 days"
     ExpiresByType image/png "access plus 30 days"
     ExpiresByType image/webp "access plus 30 days"
     ExpiresByType image/svg+xml "access plus 30 days"
+    ExpiresByType image/x-icon "access plus 30 days"
+    ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>
 
 <IfModule mod_rewrite.c>
@@ -45,46 +48,51 @@ DirectoryIndex index.php
     RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*?/)?)index\.php[\s?] [NC]
     RewriteRule ^ /%1 [R=301,L]
 
-    # /…/packages.php → /…/packages/  (and examples, about, contact, privacy, terms, plans, process, accessibility)
-    RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*?/)?)(packages|services|examples|about|contact|privacy|terms|plans|process|accessibility|service-areas|industries|resources|reviews)\.php[\s?] [NC]
-    RewriteRule ^ /%1%2/? [R=301,L]
+    # /…/{page}.php → /…/{page}/ (preserve query params like ?sent=1 or ?service=…)
+    RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*?/)?)(services|examples|about|contact|book|intake|privacy|terms|plans|process|accessibility|service-areas|industries|resources|reviews)\.php[\s?] [NC]
+    RewriteRule ^ /%1%2/ [R=301,L]
 
-    # /…/packages.php → /…/services/
+    # /…/packages.php → /…/services/ (1-hop)
     RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*?/)?)packages\.php[\s?] [NC]
     RewriteRule ^ /%1services/? [R=301,L]
 
-    # /…/package.php?slug=x → /…/services/x/ (legacy package.php redirects in PHP)
-    RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*?/)?)package\.php\?[^\s]*slug=([^\s&]+) [NC]
-    RewriteRule ^ /%1packages/%2/? [R=301,L]
+    # /…/package.php?slug=x → /…/services/…/ (1-hop, strip query)
+    RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*?/)?)package\.php\?[^\s]*slug=get-me-on-google(?:[\s&]|$) [NC]
+    RewriteRule ^ /%1services/local-seo/? [R=301,L]
+    RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*?/)?)package\.php\?[^\s]*slug=(?:simple-website|business-website|business-growth-website|business-website-marketing|custom-growth)(?:[\s&]|$) [NC]
+    RewriteRule ^ /%1services/base-website/? [R=301,L]
+    RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*?/)?)package\.php[\s?] [NC]
+    RewriteRule ^ /%1services/? [R=301,L]
 
-    # Legacy package slugs → new service slugs
-    RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*?/)?)packages/simple-website/?[\s?] [NC]
-    RewriteRule ^ /%1services/base-website/ [R=301,L]
-    RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*?/)?)packages/business-website/?[\s?] [NC]
-    RewriteRule ^ /%1services/base-website/ [R=301,L]
-    RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*?/)?)packages/business-growth-website/?[\s?] [NC]
+    # Legacy /packages/* and retired package landing slugs → /services/* (all 1-hop)
+    RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*?/)?)packages/(?:simple-website|business-website|business-growth-website|business-website-marketing|custom-growth)/?[\s?] [NC]
     RewriteRule ^ /%1services/base-website/ [R=301,L]
     RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*?/)?)packages/get-me-on-google/?[\s?] [NC]
     RewriteRule ^ /%1services/local-seo/ [R=301,L]
-
-    # /…/packages/ → /…/services/
-    RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*?/)?)packages/?[\s?] [NC]
-    RewriteRule ^ /%1services/? [R=301,L]
-
-    # Retired / renamed package slugs (service restructure) — keep %1 prefix so this works in a subdirectory too
     RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*?/)?)packages/marketing/?[\s?] [NC]
-    RewriteRule ^ /%1packages/ [R=301,L]
-    RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*?/)?)packages/get-me-on-google/?[\s?] [NC]
-    RewriteRule ^ /%1packages/simple-website/ [R=301,L]
-    RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*?/)?)packages/business-website-marketing/?[\s?] [NC]
-    RewriteRule ^ /%1packages/business-website/ [R=301,L]
-    RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*?/)?)packages/custom-growth/?[\s?] [NC]
-    RewriteRule ^ /%1packages/business-growth-website/ [R=301,L]
+    RewriteRule ^ /%1services/ [R=301,L]
+    RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*?/)?)packages/?[\s?] [NC]
+    RewriteRule ^ /%1services/ [R=301,L]
     RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*?/)?)small-business-marketing-package-michigan/?[\s?] [NC]
-    RewriteRule ^ /%1packages/business-website/ [R=301,L]
+    RewriteRule ^ /%1services/base-website/ [R=301,L]
 
+    # Retired resource articles & scrapped page → live equivalents (all 1-hop)
     RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*?/)?)resources/first-10-google-reviews-small-business/?[\s?] [NC]
     RewriteRule ^ /%1resources/case-study-metro-detroit-holiday-lighting/ [R=301,L]
+    RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*?/)?)resources/website-cost-small-business-michigan-2026/?[\s?] [NC]
+    RewriteRule ^ /%1website-cost-michigan/ [R=301,L]
+    RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*?/)?)resources/website-as-a-service-vs-buy-outright/?[\s?] [NC]
+    RewriteRule ^ /%1services/base-website/ [R=301,L]
+    RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*?/)?)resources/google-business-profile-checklist-metro-detroit/?[\s?] [NC]
+    RewriteRule ^ /%1google-business-profile-setup/ [R=301,L]
+    RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*?/)?)resources/what-to-put-on-3-page-website/?[\s?] [NC]
+    RewriteRule ^ /%1services/base-website/ [R=301,L]
+    RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*?/)?)resources/wix-squarespace-vs-custom-website/?[\s?] [NC]
+    RewriteRule ^ /%1wix-squarespace-alternative/ [R=301,L]
+    RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*?/)?)resources/website-launch-checklist-domain-hosting/?[\s?] [NC]
+    RewriteRule ^ /%1plans/ [R=301,L]
+    RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*?/)?)how-to-build-a-web-presence(?:\.php|/?)[\s?] [NC]
+    RewriteRule ^ /%1services/ [R=301,L]
 
     # /…/landing.php?slug=x → /…/x/
     RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*?/)?)landing\.php\?[^\s]*slug=([^\s&]+) [NC]
@@ -113,6 +121,6 @@ DirectoryIndex index.php
     RewriteRule ^resources/([a-z0-9-]+)/?$ article.php?slug=$1 [L,QSA]
 
     # SEO landings: /{slug}/ → landing.php (skip reserved first segments)
-    RewriteCond %{REQUEST_URI} !/(packages|services|examples|about|contact|book|intake|privacy|terms|plans|process|accessibility|service-areas|industries|resources|reviews|portal|clients|library|assets|scripts|vendor|weddings)(/|$) [NC]
+    RewriteCond %{REQUEST_URI} !/(packages|services|examples|about|contact|book|intake|privacy|terms|plans|process|accessibility|service-areas|industries|resources|reviews|how-to-build-a-web-presence|portal|clients|library|assets|scripts|vendor|weddings)(/|$) [NC]
     RewriteRule ^([a-z0-9-]+)/?$ landing.php?slug=$1 [L,QSA]
 </IfModule>

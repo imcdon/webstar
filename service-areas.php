@@ -4,7 +4,7 @@ require __DIR__ . '/library/helpers.php';
 
 $currentPage = '';
 $pageTitle = 'Web Design Service Areas in Metro Detroit | Webstar';
-$pageDescription = 'City and regional web design service pages for Metro Detroit and Michigan small businesses. Clear packages, Google setup included.';
+$pageDescription = 'City and regional web design pages for Metro Detroit and Michigan small businesses. Custom Base Websites from $500, Local SEO, Integrations, and Hosting.';
 $canonicalPath = 'service-areas/';
 
 $pages = array_merge(
@@ -34,7 +34,7 @@ include __DIR__ . '/library/layout-start.php';
 <section class="home-section home-section--night">
     <div class="home-section__inner">
         <h1 class="home-section__heading">Service areas</h1>
-        <p class="home-section__textbox">Local landing pages for Metro Detroit cities, counties, and statewide Michigan searches. Each page maps to the same clear website packages—pick yours and book a free consultation when ready.</p>
+        <p class="home-section__textbox">Local landing pages for Metro Detroit cities, counties, and statewide Michigan searches. Every page maps to our live services — Base Website ($500+), Integrations, Local SEO, Content, and optional Webstar Hosting — so you can book a 1-on-1 when ready.</p>
         <ul class="seo-hub-grid">
             <?php foreach ($pages as $p) : ?>
                 <li class="seo-hub-card">
@@ -45,7 +45,7 @@ include __DIR__ . '/library/layout-start.php';
                 </li>
             <?php endforeach; ?>
         </ul>
-        <p class="home-section__textbox"><a href="<?php echo webstar_h(webstar_url('industries.php')); ?>">Browse industry pages</a> · <a href="<?php echo webstar_h(webstar_url('packages.php')); ?>">Compare packages</a></p>
+        <p class="home-section__textbox"><a href="<?php echo webstar_h(webstar_url('industries.php')); ?>">Browse industry pages</a> · <a href="<?php echo webstar_h(webstar_url('services.php')); ?>">View services</a></p>
     </div>
 </section>
 <?php include __DIR__ . '/library/layout-end.php'; ?>

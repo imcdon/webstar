@@ -13,6 +13,15 @@ $intakeReason = isset($_GET['intake_reason']) ? (string) $_GET['intake_reason'] 
 $intakeFields = isset($_GET['intake_fields']) ? (string) $_GET['intake_fields'] : '';
 
 $packageSlug = isset($_GET['package']) ? trim((string) $_GET['package']) : '';
+$legacyPackageMap = [
+    'simple-website' => 'base-website',
+    'business-website' => 'base-website',
+    'business-growth-website' => 'base-website',
+    'get-me-on-google' => 'local-seo',
+];
+if ($packageSlug !== '' && isset($legacyPackageMap[$packageSlug])) {
+    $packageSlug = $legacyPackageMap[$packageSlug];
+}
 $intakeRedirect = webstar_url('intake.php') . ($packageSlug !== '' ? '?package=' . rawurlencode($packageSlug) : '');
 
 include __DIR__ . '/library/layout-start.php';

@@ -83,12 +83,22 @@ $allowedServices = [
     'business-email',
     'google-analytics',
 ];
-$allowedTiers = [
-    'simple-website',
-    'business-website',
-    'business-growth-website',
-    'hosting',
+$allowedTiers = array_keys(webstar_services());
+$allowedTiers[] = 'hosting-base';
+$allowedTiers[] = 'hosting-extended';
+
+$legacyTierMap = [
+    'simple-website' => 'base-website',
+    'business-website' => 'base-website',
+    'business-growth-website' => 'base-website',
+    'hosting' => 'hosting-base',
 ];
+foreach ($websiteTiers as $i => $tierSlug) {
+    if (isset($legacyTierMap[$tierSlug])) {
+        $websiteTiers[$i] = $legacyTierMap[$tierSlug];
+    }
+}
+$websiteTiers = array_values(array_unique($websiteTiers));
 
 $services = array_values(array_intersect($services, $allowedServices));
 $websiteTiers = array_values(array_intersect($websiteTiers, $allowedTiers));
@@ -106,11 +116,12 @@ $serviceLabels = [
     'google-analytics' => 'Google Analytics',
 ];
 $tierLabels = [
-    'simple-website' => 'Simple Website',
-    'business-website' => 'Business Website',
-    'business-growth-website' => 'Business Growth Website',
-    'hosting' => 'Hosting',
+    'hosting-base' => 'Webstar Hosting — Base ($50/mo)',
+    'hosting-extended' => 'Webstar Hosting — Extended ($100/mo)',
 ];
+foreach (webstar_services() as $slug => $svc) {
+    $tierLabels[$slug] = (string) ($svc['nav_label'] ?? $svc['title'] ?? $slug);
+}
 
 $missing = [];
 if ($businessName === '' || strlen($businessName) > 160) {

@@ -4,7 +4,7 @@ require __DIR__ . '/library/helpers.php';
 
 $currentPage = '';
 $pageTitle = 'Web Design by Industry — Michigan Small Business | Webstar';
-$pageDescription = 'Industry-specific website pages for restaurants, contractors, salons, and more. Packages include Google Business Profile and Analytics setup.';
+$pageDescription = 'Industry-specific website pages for restaurants, contractors, salons, and more. Custom Base Websites from $500 with Integrations, Local SEO, and Content.';
 $canonicalPath = 'industries/';
 
 $pages = webstar_seo_by_type('industry');
@@ -31,7 +31,7 @@ include __DIR__ . '/library/layout-start.php';
 <section class="home-section home-section--night">
     <div class="home-section__inner">
         <h1 class="home-section__heading">Industries we build for</h1>
-        <p class="home-section__textbox">Trade- and vertical-specific pages explain deliverables, booking paths, and Google setup for your type of business—not generic agency fluff.</p>
+        <p class="home-section__textbox">Trade- and vertical-specific pages explaining how Base Websites ($500+), Integrations, Local SEO, Content, and optional Webstar Hosting fit your type of business—not generic agency fluff.</p>
         <ul class="seo-hub-grid">
             <?php foreach ($pages as $p) : ?>
                 <li class="seo-hub-card">

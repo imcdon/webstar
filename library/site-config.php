@@ -15,17 +15,21 @@ return [
     'country' => 'US',
     // Public profile URLs for schema sameAs (LinkedIn, Facebook, GBP, etc.)
     'sameAs' => [
-        'https://maps.app.goo.gl/ZUKh1nB9Q5wcub5F6',
+        'https://share.google/JLjysuA7IzHGc8Kdk',
+        'https://www.linkedin.com/company/webstarbusinessservices/',
+        'https://www.facebook.com/profile.php?id=61595162380860',
+        'https://www.instagram.com/webstarbusiness/',
+        'https://www.yelp.com/biz/webstar-business-services-lake-orion',
     ],
-    // Google Business Profile link used for "Leave a review" prompts.
-    'google_maps_url' => 'https://maps.app.goo.gl/ZUKh1nB9Q5wcub5F6',
-    // Optional direct "write a review" link (https://g.page/r/.../review). Falls back to google_maps_url.
-    'google_review_url' => '',
-    // Public profile URLs for As Seen On / reviews page (leave empty until the listing exists).
-    'yelp_url' => '',
-    'linkedin_url' => '',
-    'facebook_url' => '',
-    'instagram_url' => '',
+    // Google Business Profile link used for As Seen On and fallback review prompts.
+    'google_maps_url' => 'https://share.google/JLjysuA7IzHGc8Kdk',
+    // Direct "write a review" link (https://g.page/r/.../review). Falls back to google_maps_url.
+    'google_review_url' => 'https://g.page/r/CcdmG1grB_ETEBM/review',
+    // Public profile URLs for As Seen On / reviews page.
+    'yelp_url' => 'https://www.yelp.com/biz/webstar-business-services-lake-orion',
+    'linkedin_url' => 'https://www.linkedin.com/company/webstarbusinessservices/',
+    'facebook_url' => 'https://www.facebook.com/profile.php?id=61595162380860',
+    'instagram_url' => 'https://www.instagram.com/webstarbusiness/',
     'gtm_container_id' => 'GTM-MS49HQKZ',
     'ga4_measurement_id' => 'G-05F8R3SKQ8',
 ];

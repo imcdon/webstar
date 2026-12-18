@@ -13,7 +13,7 @@ $waasBand = webstar_waas();
                 <h3 class="package-card__title">Own it outright</h3>
                 <p class="package-card__price">One-time fee</p>
                 <p class="package-card__summary">Pick a website package, pay 50% to start and 50% at build complete (or pay in full), and we deploy to hosting you own. No monthly fees to Webstar unless you add a Care Plan.</p>
-                <a class="home-section__btn home-section__btn--primary" href="<?php echo webstar_h(webstar_url('packages.php')); ?>">See website packages</a>
+                <a class="home-section__btn home-section__btn--primary" href="<?php echo webstar_h(webstar_url('services.php')); ?>">View services</a>
             </article>
             <article class="package-card package-card--featured">
                 <span class="package-card__badge">New</span>

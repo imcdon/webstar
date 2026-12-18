@@ -1,6 +1,6 @@
 <h2>What low and slow means at Webstar</h2>
 <p>Like a roast or a smoked brisket, the things that build trust cannot be rushed. <strong>Low and slow</strong> is how we talk about search and AI visibility after launch — not how we drag out your first website.</p>
-<p>Some work should be fast. Initial builds and go-lives are: Simple sites often ship in about a day after complete intake; Business tiers in a few days; DNS cutover and form tests happen on a real checklist, not “eventually.” Deployments are deliberate but quick because scope is fixed in writing up front.</p>
+<p>Some work should be fast. Initial builds and go-lives are: a focused Base Website ships quickly after complete intake, and larger custom builds with integrations follow a clear schedule; DNS cutover and form tests happen on a real checklist, not “eventually.” Deployments are deliberate but quick because scope is fixed in writing up front.</p>
 <p>What does <em>not</em> hurry is reputation: human-written pages, review patterns, photos, and business profiles that stay accurate quarter after quarter. Organic discovery — classic search and AI-assisted answers — rewards that steady cultivation. We build the kitchen; you keep feeding it honestly.</p>
 
 <h2>What is GEO?</h2>
@@ -14,15 +14,15 @@
 <tr><th></th><th>Fast (Webstar build)</th><th>Slow (you + light support)</th></tr>
 </thead>
 <tbody>
-<tr><td>Website pages, forms, call buttons</td><td>Days, not months</td><td>Small edits via Care Plan or change orders</td></tr>
+<tr><td>Website pages, forms, call buttons</td><td>Days, not months</td><td>Small edits via Webstar Hosting or change orders</td></tr>
 <tr><td>Google Business Profile + Analytics setup</td><td>At launch</td><td>You verify; we guide</td></tr>
 <tr><td>Reviews</td><td>We do not buy or fake them</td><td>Weekly asks after real jobs</td></tr>
-<tr><td>Blog posts, case studies, service depth</td><td>Starter copy in package scope</td><td>One useful human piece per month is plenty</td></tr>
+<tr><td>Blog posts, case studies, service depth</td><td>Starter copy in build scope</td><td>One useful human piece per month is plenty</td></tr>
 <tr><td>Listings (Google, Bing, Yelp you use)</td><td>NAP matched at launch</td><td>Photos, hours, responses ongoing</td></tr>
 <tr><td>“Rank #1 in AI”</td><td>Not promised</td><td>Not a thing to purchase</td></tr>
 </tbody>
 </table>
-<p>Choose features and tier for the fast phase in <a href="<?php echo webstar_h(webstar_url('resources/choosing-website-features/')); ?>">Choosing Website Features</a>; pricing bands are in the <a href="<?php echo webstar_h(webstar_url('resources/website-cost-small-business-michigan-2026/')); ?>">2026 cost guide</a>.</p>
+<p>Choose features for the fast phase in <a href="<?php echo webstar_h(webstar_url('resources/choosing-website-features/')); ?>">Choosing Website Features</a>; pricing ranges are in our <a href="<?php echo webstar_h(webstar_url('website-cost-michigan/')); ?>">Michigan website cost guide</a>.</p>
 
 <h2>Ingredients: foundation every recipe needs</h2>
 <p>Think of these as the base rub — skip one and the rest does not stick.</p>
@@ -31,13 +31,13 @@
 <p>Each page should answer one clear job: “furnace repair Macomb,” “half-day charter rates,” “book a color appointment.” Stacking five near-duplicate city pages or FAQ spam for the same head term dilutes trust and triggers scaled-content problems. When you expand, add <strong>real</strong> scope (a service, a case, a policy) — not another template with the city name swapped.</p>
 
 <h3>Crawlable site</h3>
-<p>Search and AI retrievers need plain HTML they can fetch: working internal links, a contact path that does not break on mobile, HTTPS, and sitemaps you submit in Search Console. Heavy builder chrome, broken menus, or forms that silently fail make you invisible and unusable — same outcome for humans and bots. Use the <a href="<?php echo webstar_h(webstar_url('resources/website-launch-checklist-domain-hosting/')); ?>">launch checklist</a> once, then spot-check after major edits.</p>
+<p>Search and AI retrievers need plain HTML they can fetch: working internal links, a contact path that does not break on mobile, HTTPS, and sitemaps you submit in Search Console. Heavy builder chrome, broken menus, or forms that silently fail make you invisible and unusable — same outcome for humans and bots. See our <a href="<?php echo webstar_h(webstar_url('process/')); ?>">website launch process</a> for how we test before go-live, then spot-check after major edits.</p>
 
 <h3>Honest NAP</h3>
 <p><strong>Name, address, phone</strong> — and the URL you want cited — must match on your site footer, Google Business Profile, and any directory you care about (Bing Places, Yelp). VoIP numbers, old Wix URLs, or “stealth” suite addresses you do not staff erode citations in AI summaries and Maps. Fix mismatches the week you notice them, not “before the next SEO campaign.”</p>
 
 <h3>Profiles worth maintaining</h3>
-<p>A claimed, verified GBP with real categories, services, and photos beats a perfect homepage with an empty listing. Same for profiles you actually use — do not claim ChatGPT business beta or Yelp if nobody will update them. Step-by-step: <a href="<?php echo webstar_h(webstar_url('resources/google-business-profile-checklist-metro-detroit/')); ?>">GBP checklist</a>.</p>
+<p>A claimed, verified GBP with real categories, services, and photos beats a perfect homepage with an empty listing. Same for profiles you actually use — do not claim ChatGPT business beta or Yelp if nobody will update them. See our <a href="<?php echo webstar_h(webstar_url('services/local-seo/')); ?>">Local SEO service</a> for setup details.</p>
 
 <h3>Reviews with context</h3>
 <p>Steady, specific reviews beat bursts of generic five-stars. “Fixed our heat pump in Shelby Township same day” helps matching more than “Great job!” Ask after wins; respond to every new one. Never buy bundles or scripted praise.</p>
@@ -61,8 +61,8 @@
 <p>Shortcuts spoil the batch. Platforms catch up; you are left with thin pages and a listing that does not match reality.</p>
 
 <h2>Where Webstar fits</h2>
-<p>We execute the <strong>fast</strong> layer: custom site, Google setup, optional booking or commerce integrations scoped in <a href="<?php echo webstar_h(webstar_url('packages/')); ?>">packages</a>. We document what shipped, hand you the keys, and stay available for Care, WaaS, or à la carte integration work.</p>
+<p>We execute the <strong>fast</strong> layer: custom site, Local SEO setup, and optional booking or commerce integrations scoped on our <a href="<?php echo webstar_h(webstar_url('services/')); ?>">services page</a>. We document what shipped, hand you the keys, and stay available for <a href="<?php echo webstar_h(webstar_url('plans/')); ?>">Webstar Hosting</a> or à la carte integration work.</p>
 <p>We do not run your review program or ghost-write a monthly magazine. Low and slow success is a partnership — we keep the site credible and crawlable; you keep the business story true in public.</p>
 
 <h2>Next step</h2>
-<p>If launch ingredients are missing (thin site, unverified GBP, conflicting phone numbers), fix those before buying acronym SEO. <a href="<?php echo webstar_h(webstar_url('book/')); ?>">Book a consult</a> with your current URLs and listings pulled up; we will say which tier matches the build and what to tend slow after go-live.</p>
+<p>If launch ingredients are missing (thin site, unverified GBP, conflicting phone numbers), fix those before buying acronym SEO. <a href="<?php echo webstar_h(webstar_url('book/')); ?>">Book a consult</a> with your current URLs and listings pulled up; we will say which services match the build and what to tend slow after go-live.</p>

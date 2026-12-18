@@ -8,6 +8,7 @@ library/.consultation-mail-debug.log
 node_modules/
 _raw/*
 !_raw/README.md
+*.psd
 .env
 .env.*
 lead-gen/.env

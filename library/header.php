@@ -29,7 +29,7 @@ $logoClass = 'site-header__logo-img';
     <?php if ($headerVariant !== 'home-immersive') : ?>
     <div class="site-header__brand">
         <a href="<?php echo webstar_h(webstar_url('index.php')); ?>" class="site-header__logo">
-            <img src="<?php echo webstar_h(webstar_url($logoSrc)); ?>" alt="<?php echo webstar_h($config['business_name']); ?>" class="<?php echo webstar_h($logoClass); ?>" width="320" height="76">
+            <?php echo webstar_picture($logoSrc, ['alt' => (string) $config['business_name'], 'class' => $logoClass, 'width' => 640, 'height' => 327, 'loading' => 'eager']); ?>
         </a>
     </div>
     <?php endif; ?>

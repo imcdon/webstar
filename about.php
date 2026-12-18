@@ -4,7 +4,7 @@ require __DIR__ . '/library/helpers.php';
 $currentPage = 'about';
 $config = webstar_config();
 $pageTitle = 'About Ian McDonnell & Webstar | Metro Detroit Web Design';
-$pageDescription = 'Meet Ian McDonnell, founder of Webstar Business Services. Custom websites with Google Business Profile, Analytics, and Search Console setup for Metro Detroit and Michigan small businesses.';
+$pageDescription = 'Meet Ian McDonnell, founder of Webstar Business Services. Custom-coded websites, local SEO, and hosting for Metro Detroit and Michigan small businesses.';
 $canonicalPath = 'about/';
 include __DIR__ . '/library/layout-start.php';
 ?>
@@ -29,7 +29,7 @@ include __DIR__ . '/library/layout-start.php';
             </div>
             <div class="about-panel__actions package-page__actions">
                 <a class="home-section__btn home-section__btn--primary" href="<?php echo webstar_h(webstar_url('book.php')); ?>">Book a 1-on-1</a>
-                <a class="home-section__btn home-section__btn--secondary" href="<?php echo webstar_h(webstar_url('packages.php')); ?>">View packages</a>
+                <a class="home-section__btn home-section__btn--secondary" href="<?php echo webstar_h(webstar_url('services.php')); ?>">View services</a>
             </div>
         </div>
     </div>

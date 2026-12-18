@@ -16,12 +16,13 @@ $pageTitle = (string) $page['title'] . ' | Webstar';
 $pageDescription = (string) $page['meta_description'];
 $canonicalPath = rawurlencode($slug) . '/';
 $ogImagePath = (string) ($page['hero_image'] ?? 'assets/images/og-default.webp');
-$recommended = webstar_package_by_slug((string) ($page['package_slug'] ?? ''));
+$recommended = webstar_landing_service($page);
 $landingUrl = webstar_production_site_url($canonicalPath);
 $h1 = (string) $page['h1'];
 $type = (string) ($page['type'] ?? 'region');
 $hub = webstar_seo_hub_for_type($type);
 $intro = trim((string) ($page['intro'] ?? ''));
+$updated = trim((string) ($page['updated'] ?? ''));
 $faqs = is_array($page['faq'] ?? null) ? $page['faq'] : [];
 $relatedSlugs = is_array($page['related_slugs'] ?? null) ? $page['related_slugs'] : [];
 
@@ -55,6 +56,9 @@ include __DIR__ . '/library/layout-start.php';
                 <img class="landing-hero__image" src="<?php echo webstar_h(webstar_url($heroImage)); ?>" alt="" width="1200" height="630" loading="eager">
             <?php endif; ?>
             <h1><?php echo webstar_h($h1); ?></h1>
+            <?php if ($updated !== '') : ?>
+                <p class="article-header__meta"><time datetime="<?php echo webstar_h($updated); ?>">Updated <?php echo webstar_h(date('F j, Y', strtotime($updated))); ?></time></p>
+            <?php endif; ?>
             <?php if ($intro !== '') : ?>
                 <p class="landing-hero__intro"><?php echo webstar_h($intro); ?></p>
             <?php endif; ?>
@@ -124,17 +128,12 @@ include __DIR__ . '/library/layout-start.php';
             </ul>
         <?php endif; ?>
 
-        <div class="landing-cta-band">
-            <?php if ($recommended !== null) : ?>
-                <a class="home-section__btn home-section__btn--primary" href="<?php echo webstar_h(webstar_url('book.php')); ?>">Book a 1-on-1</a>
-            <?php endif; ?>
-            <a class="home-section__btn home-section__btn--secondary" href="<?php echo webstar_h(webstar_url('contact.php')); ?>">Ask a question</a>
-        </div>
+        <?php include __DIR__ . '/library/site-cta-band.php'; ?>
 
         <p class="landing-content__footer-links">
             <a href="<?php echo webstar_h(webstar_url('')); ?>">Webstar home</a> ·
             <a href="<?php echo webstar_h(webstar_url($hub['path'])); ?>"><?php echo webstar_h($hub['label']); ?></a> ·
-            <a href="<?php echo webstar_h(webstar_url('packages.php')); ?>">All packages</a>
+            <a href="<?php echo webstar_h(webstar_url('services.php')); ?>">All services</a>
         </p>
     </article>
 </div>

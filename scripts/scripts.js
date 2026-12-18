@@ -119,6 +119,86 @@
 })();
 
 (function () {
+    var carousel = document.querySelector('[data-read-more-carousel]');
+    if (!carousel) {
+        return;
+    }
+
+    var viewport = carousel.querySelector('[data-read-more-viewport]');
+    var track = carousel.querySelector('[data-read-more-track]');
+    var prevButton = carousel.querySelector('[data-read-more-prev]');
+    var nextButton = carousel.querySelector('[data-read-more-next]');
+
+    if (!viewport || !track || !prevButton || !nextButton) {
+        return;
+    }
+
+    var panels = track.querySelectorAll('.home-read-more__panel');
+    if (!panels.length) {
+        return;
+    }
+
+    var index = 0;
+    var resizeTimer;
+
+    function visibleCount() {
+        var styles = getComputedStyle(carousel);
+        var n = parseInt(styles.getPropertyValue('--read-more-visible'), 10);
+        return Number.isFinite(n) && n > 0 ? n : 1;
+    }
+
+    function maxIndex() {
+        return Math.max(0, panels.length - visibleCount());
+    }
+
+    function stepWidth() {
+        var panel = panels[0];
+        var gap = parseFloat(getComputedStyle(track).gap) || 0;
+        return panel.getBoundingClientRect().width + gap;
+    }
+
+    function clampIndex() {
+        index = Math.max(0, Math.min(index, maxIndex()));
+    }
+
+    function update() {
+        clampIndex();
+        track.style.transform = 'translate3d(' + (-index * stepWidth()) + 'px, 0, 0)';
+        prevButton.disabled = index <= 0;
+        nextButton.disabled = index >= maxIndex();
+    }
+
+    prevButton.addEventListener('click', function () {
+        index -= 1;
+        update();
+    });
+
+    nextButton.addEventListener('click', function () {
+        index += 1;
+        update();
+    });
+
+    viewport.addEventListener('keydown', function (event) {
+        if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            index -= 1;
+            update();
+        } else if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            index += 1;
+            update();
+        }
+    });
+
+    window.addEventListener('resize', function () {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(update, 120);
+    });
+
+    update();
+})();
+
+(function () {
     window.dataLayer = window.dataLayer || [];
 
     function pushEvent(name, params) {

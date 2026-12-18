@@ -165,7 +165,18 @@ function webstar_clean_path(string $path): string
 
 function webstar_package_url(string $slug, string $fragment = ''): string
 {
-    return webstar_service_url($slug, $fragment);
+    $mapped = match ($slug) {
+        'simple-website', 'business-website', 'business-growth-website', 'business-website-marketing', 'custom-growth' => 'base-website',
+        'get-me-on-google' => 'local-seo',
+        default => $slug,
+    };
+    if ($mapped === 'webstar-hosting') {
+        $url = webstar_url('plans.php');
+
+        return $fragment !== '' ? $url . '#' . ltrim($fragment, '#') : $url;
+    }
+
+    return webstar_service_url($mapped, $fragment);
 }
 
 function webstar_services(): array
@@ -516,7 +527,9 @@ function webstar_picture(string $src, array $attrs = []): string
     $height = isset($attrs['height']) ? (int) $attrs['height'] : 0;
     $webp = webstar_webp_sibling($src);
 
-    $imgSrc = $webp !== '' ? $webp : $src;
+    $srcNorm = ltrim(str_replace('\\', '/', $src), '/');
+    $srcExists = is_readable(dirname(__DIR__) . '/' . $srcNorm);
+    $imgSrc = ($webp !== '' && !$srcExists) ? $webp : $src;
     $imgAttrs = 'src="' . webstar_h(webstar_url($imgSrc)) . '" alt="' . webstar_h($alt) . '"';
     if ($class !== '') {
         $imgAttrs .= ' class="' . webstar_h($class) . '"';

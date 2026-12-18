@@ -2,6 +2,39 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/faq-helpers.php';
+
+/**
+ * Resolve the current public service for an SEO landing page (mapping legacy package slugs).
+ *
+ * @return array<string, mixed>|null
+ */
+function webstar_landing_service(array $page): ?array
+{
+    $pageSlug = (string) ($page['slug'] ?? '');
+    if ($pageSlug === 'google-business-profile-setup') {
+        return webstar_service_by_slug('local-seo');
+    }
+
+    $raw = (string) ($page['service_slug'] ?? $page['package_slug'] ?? '');
+    if ($raw === '') {
+        return null;
+    }
+
+    $direct = webstar_service_by_slug($raw);
+    if ($direct !== null) {
+        return $direct;
+    }
+
+    $mapped = match ($raw) {
+        'get-me-on-google' => 'local-seo',
+        'simple-website', 'business-website', 'business-growth-website' => 'base-website',
+        default => 'base-website',
+    };
+
+    return webstar_service_by_slug($mapped);
+}
+
 /**
  * Build JSON-LD graphs for an SEO landing page.
  *
@@ -50,33 +83,35 @@ function webstar_landing_json_ld(array $page, string $landingUrl, string $h1): a
         'areaServed' => (string) ($page['area_served'] ?? $config['service_area']),
     ];
 
-    $package = webstar_package_by_slug((string) ($page['package_slug'] ?? ''));
-    if ($package !== null) {
+    $svc = webstar_landing_service($page);
+    if ($svc !== null) {
+        $offerPath = !empty($svc['plans_hub'])
+            ? 'plans/'
+            : 'services/' . rawurlencode((string) $svc['slug']) . '/';
         $service['offers'] = [
             '@type' => 'Offer',
-            'url' => webstar_production_site_url('packages/' . rawurlencode((string) $package['slug']) . '/'),
-            'description' => (string) $package['price'],
+            'url' => webstar_production_site_url($offerPath),
+            'priceCurrency' => 'USD',
+            'description' => (string) $svc['price'],
         ];
     }
 
     $graphs = [$breadcrumbs, $service];
 
-    $faqs = is_array($page['faq'] ?? null) ? $page['faq'] : [];
-    $faqEntities = [];
-    foreach ($faqs as $faq) {
-        $q = trim((string) ($faq['q'] ?? ''));
-        $a = trim((string) ($faq['a'] ?? ''));
-        if ($q === '' || $a === '') {
-            continue;
-        }
-        $faqEntities[] = [
-            '@type' => 'Question',
-            'name' => $q,
-            'acceptedAnswer' => ['@type' => 'Answer', 'text' => $a],
+    $updated = trim((string) ($page['updated'] ?? ''));
+    if ($updated !== '') {
+        $graphs[] = [
+            '@type' => 'WebPage',
+            'url' => $landingUrl,
+            'name' => $h1,
+            'dateModified' => $updated,
         ];
     }
-    if ($faqEntities !== []) {
-        $graphs[] = ['@type' => 'FAQPage', 'mainEntity' => $faqEntities];
+
+    $faqLd = webstar_faq_json_ld(is_array($page['faq'] ?? null) ? $page['faq'] : []);
+    if ($faqLd !== null) {
+        unset($faqLd['@context']);
+        $graphs[] = $faqLd;
     }
 
     return $graphs;

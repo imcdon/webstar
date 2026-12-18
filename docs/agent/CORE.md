@@ -22,9 +22,9 @@ Webstar Business Services · Metro Detroit & surrounding Michigan communities ·
 
 | Slug | Public pricing |
 |------|----------------|
-| `base-website` | $500 + $50/additional page; deployment included without Webstar hosting |
+| `base-website` | $500 + $50/page over 6 pages; deployment included without Webstar hosting |
 | `integrations` | $250–$500 |
-| `local-seo` | Scoped local presence (not broad/national SEO) |
+| `local-seo` | $250+ — scoped local presence (not broad/national SEO) |
 | `content` | Photography, graphic design, copywriting — $250+ |
 | `webstar-hosting` | See hosting tiers — hub on `plans.php` |
 
@@ -39,20 +39,14 @@ Base website build still includes Google Business Profile, Analytics 4, and Sear
 
 Legacy reference only: `library/packages-data.php` (SEO landings may still mention old tiers until articles are updated).
 
-## Live Resources guides (10)
+## Live Resources guides (4)
 
 Canonical list — metadata in `library/articles-data.php`, body in `library/articles/{slug}.php`:
 
-1. `website-cost-small-business-michigan-2026`
-2. `website-as-a-service-vs-buy-outright`
-3. `google-business-profile-checklist-metro-detroit`
-4. `what-to-put-on-3-page-website`
-5. `wix-squarespace-vs-custom-website`
-6. `website-launch-checklist-domain-hosting`
-7. `case-study-metro-detroit-holiday-lighting`
-8. `businesses-in-chatgpt-local-ai-search`
-9. `low-and-slow-seo-geo-2026`
-10. `choosing-website-features`
+1. `case-study-metro-detroit-holiday-lighting`
+2. `businesses-in-chatgpt-local-ai-search`
+3. `low-and-slow-seo-geo-2026`
+4. `choosing-website-features`
 
 **Not live yet (proposed):** Square ecommerce guide, low-cost custom 2026, Gypsie Locs / DJ's Tackle case studies — see [resource-topics.csv](../content-revamp/resource-topics.csv).
 

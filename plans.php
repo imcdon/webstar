@@ -1,21 +1,17 @@
 <?php
 declare(strict_types=1);
 require __DIR__ . '/library/helpers.php';
+require __DIR__ . '/library/faq-helpers.php';
 $config = webstar_config();
 $currentPage = 'plans';
 $hostingPlans = webstar_hosting_plans();
 $pageTitle = 'Webstar Hosting | Metro Detroit | Webstar';
-$pageDescription = '[Meta description: Webstar Hosting]';
+$pageDescription = 'Managed Webstar Hosting for Metro Detroit small businesses: Base ($50/mo) and Extended ($100/mo) plans with monthly edits, phone support, and monitoring.';
 $canonicalPath = 'plans/';
 
-$planFaqs = [
-    [
-        'q' => '[FAQ question]',
-        'a' => '[FAQ answer]',
-    ],
-];
+$planFaqs = webstar_site_faqs('plans');
 
-$jsonLd = json_encode([
+$serviceLd = [
     '@context' => 'https://schema.org',
     '@type' => 'Service',
     'name' => 'Webstar Hosting',
@@ -27,15 +23,22 @@ $jsonLd = json_encode([
     ],
     'areaServed' => $config['service_area'],
     'url' => webstar_absolute_url($canonicalPath),
-], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+];
+$ldGraphs = [$serviceLd];
+$faqLd = webstar_faq_json_ld($planFaqs);
+if ($faqLd !== null) {
+    $ldGraphs[] = $faqLd;
+}
+$jsonLd = json_encode(
+    count($ldGraphs) === 1 ? $ldGraphs[0] : $ldGraphs,
+    JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE
+);
 
 include __DIR__ . '/library/layout-start.php';
 ?>
-<section class="home-section home-section--night" id="hosting">
+<section class="home-section home-section--night hosting-plans" id="hosting">
     <div class="home-section__inner">
         <h1 class="home-section__heading">Webstar Hosting</h1>
-        <p class="home-section__textbox"><!-- COPY: hosting intro -->[Hosting intro]</p>
-
         <div class="package-grid">
             <?php foreach ($hostingPlans as $key => $plan) :
                 $featured = ($plan['badge'] ?? '') !== '';
@@ -48,7 +51,6 @@ include __DIR__ . '/library/layout-start.php';
                     <?php endif; ?>
                     <h2 class="package-card__title"><?php echo webstar_h((string) $plan['title']); ?></h2>
                     <p class="package-card__price"><?php echo webstar_h((string) $plan['price']); ?> <span class="plan-price__period"><?php echo webstar_h((string) $plan['period']); ?></span></p>
-                    <p class="package-card__summary"><?php echo webstar_h((string) $plan['summary']); ?></p>
                     <ul class="package-card__list">
                         <?php foreach ($plan['includes'] as $item) : ?>
                             <li><?php echo webstar_h((string) $item); ?></li>
@@ -63,19 +65,11 @@ include __DIR__ . '/library/layout-start.php';
     </div>
 </section>
 
-<?php if ($planFaqs !== []) : ?>
-<section class="home-section home-section--panel" id="hosting-faq">
-    <div class="home-section__inner">
-        <h2 class="home-section__heading">FAQ</h2>
-        <div class="faq-list">
-            <?php foreach ($planFaqs as $faq) : ?>
-                <details>
-                    <summary><?php echo webstar_h($faq['q']); ?></summary>
-                    <p><?php echo webstar_h($faq['a']); ?></p>
-                </details>
-            <?php endforeach; ?>
-        </div>
-    </div>
-</section>
-<?php endif; ?>
+<?php
+$faqItems = $planFaqs;
+$faqHeading = 'FAQ';
+$faqSectionId = 'hosting-faq';
+$faqSectionClass = 'home-section home-section--panel';
+include __DIR__ . '/library/faq-section.php';
+?>
 <?php include __DIR__ . '/library/layout-end.php'; ?>
