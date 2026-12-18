@@ -499,6 +499,12 @@ img {
     filter: drop-shadow(0 2px 8px rgba(4, 25, 26, 0.8));
 }
 
+@media (max-width: 768px) {
+    .site-header--immersive .site-header__phone {
+        display: none;
+    }
+}
+
 @media (min-width: 769px) {
     .site-header--immersive {
         padding-inline: clamp(1.5rem, 3vw, 3rem);
