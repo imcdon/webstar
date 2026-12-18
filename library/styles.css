@@ -3509,7 +3509,12 @@ main:has(.home-hero--immersive) {
 }
 
 .book-cal__day {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
     min-height: 2.35rem;
+    padding: 0;
     border: 1px solid transparent;
     border-radius: var(--radius-sm);
     background: var(--panel);
@@ -3517,6 +3522,9 @@ main:has(.home-hero--immersive) {
     font: inherit;
     font-weight: 600;
     font-size: 0.92rem;
+    line-height: 1;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
     cursor: pointer;
 }
 
@@ -3596,6 +3604,23 @@ main:has(.home-hero--immersive) {
 @media (max-width: 700px) {
     .book-picker__layout {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .book-cal {
+        padding: 0.75rem 0.5rem 0.85rem;
+    }
+
+    .book-cal__weekdays,
+    .book-cal__grid {
+        gap: 0.2rem;
+    }
+
+    .book-cal__day,
+    .book-cal__pad {
+        min-height: 2.25rem;
+        font-size: 0.85rem;
     }
 }
 
